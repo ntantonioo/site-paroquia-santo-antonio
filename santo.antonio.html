@@ -4,145 +4,265 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
     <title>Paróquia Santo Antônio - Guarabira PB</title>
 </head>
 <body>
+
+    <!-- ===== CABEÇALHO ===== -->
     <header class="header-container">
         <div class="logo-box">
-            <img src="emblema.paroquia.png.png" alt="emblema.paroquia">
+            <img src="emblema.paroquia.png.png" alt="Emblema da Paróquia Santo Antônio">
+            <div class="logo-texto">
+                <span class="logo-nome">Paróquia Santo Antônio</span>
+                <span class="logo-diocese">Diocese de Guarabira · PB</span>
+            </div>
         </div>
 
-        <nav>
-            <ul class="menu-principal">
-                <li><a href="#">Início</a></li>
+        <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+            <span></span><span></span><span></span>
+        </button>
 
-                <li  class="dropdown">
-                    <a href="#">Paróquia</a>
-                    <ul class="submenu">
-                        <li><a href="#">História da Paróquia</a></li>
-                        <li><a href="#">Paróco</a></li>
-                        <li><a href="#">Padroeiro</a></li>
-                        <li><a href="#">Pastorais e Grupos Sociais</a></li>
-                        <li><a href="#">Horários de Missa</a></li>
+        <nav id="nav-principal">
+            <ul class="menu-principal" id="menu-principal">
+                <li><a href="#">Início</a></li>
+                <li class="dropdown">
+                    <a href="#" aria-haspopup="true" aria-expanded="false">
+                        Paróquia <svg class="chevron" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                    <ul class="submenu" role="menu">
+                        <li role="none"><a href="#" role="menuitem">História da Paróquia</a></li>
+                        <li role="none"><a href="#" role="menuitem">Pároco</a></li>
+                        <li role="none"><a href="#" role="menuitem">Padroeiro</a></li>
+                        <li role="none"><a href="#" role="menuitem">Pastorais e Grupos Sociais</a></li>
+                        <li role="none"><a href="#" role="menuitem">Horários de Missa</a></li>
                     </ul>
                 </li>
-                
+                <li><a href="#noticias">Notícias</a></li>
                 <li><a href="#">Calendário Paroquial</a></li>
                 <li><a href="#">Memorial Frei Damião</a></li>
             </ul>
         </nav>
     </header>
 
-    <section class="hero-section">
-        <div class="hero-bg"></div> <div class="hero-text">
+    <!-- ===== HERO ===== -->
+    <section class="hero-section" aria-label="Foto da Paróquia">
+        <div class="hero-bg" role="img" aria-label="Fachada da Paróquia Santo Antônio"></div>
+        <div class="hero-text">
+            <p class="hero-subtitulo">Bem-vindo à</p>
             <h1>Paróquia Santo Antônio</h1>
-            <p>Guarabira - PB</p>
+            <p class="hero-local">
+                <svg viewBox="0 0 14 18" width="12" height="14" aria-hidden="true"><path d="M7 1C4.24 1 2 3.24 2 6c0 3.75 5 11 5 11s5-7.25 5-11c0-2.76-2.24-5-5-5z" fill="currentColor"/></svg>
+                Guarabira — Paraíba
+            </p>
         </div>
+        <a href="#conteudo" class="hero-scroll" aria-label="Rolar para o conteúdo">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
     </section>
 
-    <main class="conteudo-principal">
-        <h2>Bem-vindo à nossa comunidade</h2>
-        <p>Saiba mais</p>
-        <div style="height: 10px;"></div> 
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <main class="conteudo-principal" id="conteudo">
 
-        <section class="quadro-avisos">
-            <h2 class="titulo-avisos">Avisos da Semana</h2>
+        <!-- Boas-vindas -->
+        <section class="boas-vindas" aria-labelledby="titulo-bv">
+            <p class="secao-rotulo">Nossa comunidade</p>
+            <h2 id="titulo-bv">Bem-vindo à nossa comunidade</h2>
+            <p>Uma comunidade de fé, esperança e caridade, unida em torno de Santo Antônio e servindo a Deus e ao próximo.</p>
+        </section>
 
-            <div class="carrosel-container">
-                <div class="aviso-card">
-                    <div class="aviso-img">
-                        <img src="missaanonovo.png.jpeg" alt="missa-de-anonovo">
-                        <div class="data-badge">31/12</div>
-                    </div>
-                    <div class="aviso-conteudo">
-                        <h3>Missa de Ano Novo</h3>
-                        <p>Em ação de graças pelo ano que foi vivido, momento de consagração do próximo ano</p>
-                        <span  class="horario">20:00h</span>
-                    </div>
+        <!-- Avisos da Semana -->
+        <section class="quadro-avisos" aria-labelledby="titulo-avisos">
+            <div class="secao-cabecalho">
+                <p class="secao-rotulo">Agenda</p>
+                <h2 id="titulo-avisos" class="titulo-avisos">Avisos da Semana</h2>
+            </div>
+
+            <div class="carrossel-wrapper">
+                <button class="carrossel-btn carrossel-prev" aria-label="Card anterior">
+                    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="carrossel-container" role="list">
+                    <article class="aviso-card" role="listitem">
+                        <div class="aviso-img">
+                            <img src="missaanonovo.png.jpeg" alt="Missa de Ano Novo" loading="lazy">
+                            <span class="data-badge">31/12</span>
+                        </div>
+                        <div class="aviso-conteudo">
+                            <h3>Missa de Ano Novo</h3>
+                            <p>Em ação de graças pelo ano vivido, momento de consagração do próximo ano.</p>
+                            <span class="horario">
+                                <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.5V8l2.5 2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                                20:00h
+                            </span>
+                        </div>
+                    </article>
+                    <article class="aviso-card destaque-especial" role="listitem">
+                        <div class="aviso-img">
+                            <img src="adoraçao.png.jpeg" alt="Benção do Santíssimo Sacramento" loading="lazy">
+                            <span class="data-badge">01/01</span>
+                            <span class="destaque-tag">Destaque</span>
+                        </div>
+                        <div class="aviso-conteudo">
+                            <h3>Benção do Santíssimo</h3>
+                            <p>Momento de adoração ao Santíssimo Sacramento na virada do ano.</p>
+                            <span class="horario">
+                                <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.5V8l2.5 2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                                00:00h
+                            </span>
+                        </div>
+                    </article>
+                    <article class="aviso-card" role="listitem">
+                        <div class="aviso-img">
+                            <img src="missa.solene01.png.jpeg" alt="Missa Solene — Santa Maria Mãe de Deus" loading="lazy">
+                            <span class="data-badge">01/01</span>
+                        </div>
+                        <div class="aviso-conteudo">
+                            <h3>Missa Solene</h3>
+                            <p>Celebração da Santa Maria Mãe de Deus na Matriz.</p>
+                            <span class="horario">
+                                <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.5V8l2.5 2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                                09h00 e 19h00
+                            </span>
+                        </div>
+                    </article>
                 </div>
+                <button class="carrossel-btn carrossel-next" aria-label="Próximo card">
+                    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
 
-                <div class="aviso-card destaque-especial">
-                    <div class="aviso-img">
-                        <img src="adoraçao.png.jpeg" alt="Benção do Santíssimo">
-                        <div class="data-badge">01/01</div> 
-                    </div>
-                    <div class="aviso-conteudo">
-                        <h3>Benção do Santíssimo</h3>
-                        <p>Momento de adoração ao Santíssimo Sacramento na virada do ano às 00:00h</p>
-                        <span class="horario">00:00h</span>
-                    </div>
-                </div>
-
-                <div class="aviso-card">
-                    <div class="aviso-img">
-                        <img src="missa.solene01.png.jpeg" alt="Missa Solene">
-                        <div class="data-badge">01/01</div>
-                    </div>
-                    <div class="aviso-conteudo">
-                        <h3>Missa Solene</h3>
-                        <p>Celebração da Santa Maria Mãe de Deus na Matriz</p>
-                        <span class="horario"> 09h00 e 19h00</span>
-                    </div>
-                </div>
+            <div class="carrossel-dots" role="tablist" aria-label="Navegação do carrossel">
+                <button class="dot ativo" role="tab" aria-selected="true" aria-label="Card 1 de 3"></button>
+                <button class="dot" role="tab" aria-selected="false" aria-label="Card 2 de 3"></button>
+                <button class="dot" role="tab" aria-selected="false" aria-label="Card 3 de 3"></button>
             </div>
         </section>
 
-        <div style="height: 100px;"></div>
-
-        <section class="liturgia-secao">
-            <h2 class="titulo-liturgia">Liturgia Diária</h2>
-
-            <a href="https://liturgia.cancaonova.com/pb/" target="_blank" class="liturgia-card">
+        <!-- Liturgia Diária -->
+        <section class="liturgia-secao" aria-labelledby="titulo-liturgia">
+            <div class="secao-cabecalho centralizado">
+                <p class="secao-rotulo">Palavra</p>
+                <h2 id="titulo-liturgia" class="titulo-liturgia">Liturgia Diária</h2>
+            </div>
+            <a href="https://liturgia.cancaonova.com/pb/" target="_blank" rel="noopener noreferrer" class="liturgia-card" aria-label="Acessar a Liturgia do Dia — abre em nova aba">
                 <div class="liturgia-overlay">
+                    <div class="liturgia-icone" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" width="48" height="48" fill="none">
+                            <rect x="8" y="4" width="32" height="40" rx="3" stroke="currentColor" stroke-width="2"/>
+                            <path d="M16 14h16M16 20h16M16 26h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M24 4v40" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
+                        </svg>
+                    </div>
                     <div class="liturgia-info">
                         <h3>Acesse a Liturgia de Hoje</h3>
                         <p>"Tua palavra é lâmpada para os meus pés"</p>
                     </div>
+                    <span class="liturgia-seta" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
                 </div>
-            </a>    
+            </a>
         </section>
 
-        <div style="height: 500px;"></div>
+        <!-- ===== NOTÍCIAS / COMUNICADOS ===== -->
+        <section class="noticias-secao" aria-labelledby="titulo-noticias" id="noticias">
 
-        <footer class="rodape-container">
-            <div class="rodape-conteudo">
-
-                <div class="rodape-coluna">
-                    <p class="txt-doacao">Faça sua doação ou <strong>oferta generosa</strong></p>
-                    <div class="qr-code-area">
-                        <img src="qr-code-paroquia.png" alt="QR Code" class="qr-code-img">
-                        <p class="pix-handle">@santoantonioguarabira</p>
-                    </div>
-                </div>
-
-                <div class="rodape-coluna">
-                    <h3 class="titulo-coluna">DIOCESE DE GUARABIRA</h3>
-                    <p>Paróquia Santo Antônio</p>
-                    <p>Rua José Epaminondas, Bairro Novo</p>
-                    <p>CEP: 58200-000 • Guarabira - PB</p>
-                    <p class="contato-destaque">FONE: (83) 3271-4828</p>
-                    <p class="contato-destaque">E-MAIL: contato@santoantonioguarabira.org.br</p>
-                </div>
-
-                <div class="rodape-coluna">
-                    <h4>Fale Conosco</h4>
-                    <p> (83) 9329-9832</p>
-                    <p> (83) 9087-0099</p>
-
-                    <div class="redes-sociais">
-                        <a href="https://www.instagram.com/santoantonioguarabira/" target="_blank">Instagram</a>
-                        <a href="https://www.facebook.com/SantoAntonioGuarabira/" target="_blank">Facebook</a>
-                        <a href="https://www.youtube.com/@santoantonioguarabira" target="_blank">Youtube</a>                                
-                    </div>
-                </div>
-
+            <div class="secao-cabecalho">
+                <p class="secao-rotulo">Comunidade</p>
+                <h2 id="titulo-noticias" class="titulo-noticias">Notícias e Comunicados</h2>
             </div>
 
-            <div class="rodape-final">
-                <p> &copy; 2024 Paróquia Santo Antônio de Guarabira - Todos os direitos reservados.</p>
+            <!-- Filtros por categoria -->
+            <div class="noticias-filtros" role="group" aria-label="Filtrar notícias por categoria">
+                <button class="filtro-btn ativo" data-categoria="todos">Todos</button>
+                <button class="filtro-btn" data-categoria="comunicado">Comunicados</button>
+                <button class="filtro-btn" data-categoria="evento">Eventos</button>
+                <button class="filtro-btn" data-categoria="pastoral">Pastorais</button>
+                <button class="filtro-btn" data-categoria="novidade">Novidades</button>
             </div>
-        </footer>
+
+            <!-- Grade preenchida pelo noticias.js -->
+            <div class="noticias-grade" id="noticias-grade" aria-live="polite"></div>
+
+            <!-- Botão "Ver mais" -->
+            <div class="noticias-rodape">
+                <button class="btn-ver-mais" id="btn-ver-mais" aria-label="Carregar mais notícias">
+                    Ver mais notícias
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+
+        </section>
 
     </main>
+
+    <!-- ===== RODAPÉ ===== -->
+    <footer class="rodape-container" aria-label="Rodapé da Paróquia">
+        <div class="rodape-conteudo">
+
+            <div class="rodape-coluna">
+                <h3 class="titulo-coluna">Doação</h3>
+                <p class="txt-doacao">Faça sua doação ou <strong>oferta generosa</strong></p>
+                <div class="qr-code-area">
+                    <img src="qr-code-paroquia.png" alt="QR Code para doação via Pix" class="qr-code-img">
+                    <p class="pix-handle">@santoantonioguarabira</p>
+                </div>
+            </div>
+
+            <div class="rodape-coluna">
+                <h3 class="titulo-coluna">Diocese de Guarabira</h3>
+                <address>
+                    <p>Paróquia Santo Antônio</p>
+                    <p>Rua José Epaminondas, Bairro Novo</p>
+                    <p>CEP: 58200-000 · Guarabira — PB</p>
+                </address>
+                <p class="contato-destaque">
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 2a1 1 0 0 0-1 1v1.5C2 10.404 6.596 15 12.5 15H14a1 1 0 0 0 1-1v-1.5a1 1 0 0 0-.684-.949l-2-.667a1 1 0 0 0-1.158.48L10.5 12a8.5 8.5 0 0 1-5-5l.636-.658a1 1 0 0 0 .48-1.158l-.667-2A1 1 0 0 0 4.5 2H3z" fill="currentColor"/></svg>
+                    (83) 3271-4828
+                </p>
+                <p class="contato-destaque">
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4zm1 0l5 4.5L13 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    contato@santoantonioguarabira.org.br
+                </p>
+            </div>
+
+            <div class="rodape-coluna">
+                <h3 class="titulo-coluna">Fale Conosco</h3>
+                <p class="contato-destaque">
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 2a1 1 0 0 0-1 1v1.5C2 10.404 6.596 15 12.5 15H14a1 1 0 0 0 1-1v-1.5a1 1 0 0 0-.684-.949l-2-.667a1 1 0 0 0-1.158.48L10.5 12a8.5 8.5 0 0 1-5-5l.636-.658a1 1 0 0 0 .48-1.158l-.667-2A1 1 0 0 0 4.5 2H3z" fill="currentColor"/></svg>
+                    (83) 9329-9832
+                </p>
+                <p class="contato-destaque">
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 2a1 1 0 0 0-1 1v1.5C2 10.404 6.596 15 12.5 15H14a1 1 0 0 0 1-1v-1.5a1 1 0 0 0-.684-.949l-2-.667a1 1 0 0 0-1.158.48L10.5 12a8.5 8.5 0 0 1-5-5l.636-.658a1 1 0 0 0 .48-1.158l-.667-2A1 1 0 0 0 4.5 2H3z" fill="currentColor"/></svg>
+                    (83) 9087-0099
+                </p>
+                <div class="redes-sociais">
+                    <a href="https://www.instagram.com/santoantonioguarabira/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Paróquia">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                        Instagram
+                    </a>
+                    <a href="https://www.facebook.com/SantoAntonioGuarabira/" target="_blank" rel="noopener noreferrer" aria-label="Facebook da Paróquia">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        Facebook
+                    </a>
+                    <a href="https://www.youtube.com/@santoantonioguarabira" target="_blank" rel="noopener noreferrer" aria-label="YouTube da Paróquia">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02" fill="white"/></svg>
+                        YouTube
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="rodape-final">
+            <p>&copy; 2024 Paróquia Santo Antônio de Guarabira &mdash; Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="noticias.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
