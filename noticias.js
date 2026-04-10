@@ -36,7 +36,7 @@ const NOTICIAS = [
         resumo:    "A festa do nosso padroeiro já tem data e programação definidas. São nove dias de celebrações, shows e missas solenes.",
         data:      "20/04/2026",
         categoria: "evento",
-        imagem:    "foto.igreja.png.jpeg",
+        imagem:    "Imagens/foto.igreja.png.jpeg",
         link:      "#"
     },
     {
@@ -44,7 +44,7 @@ const NOTICIAS = [
         resumo:    "Ação Social para as crianças realizada pelo EJC nas redondezas de Pilõeszinhos traz alegria e doces para os pequenos.",
         data:      "15/01/2026",
         categoria: "pastoral",
-        imagem:    "diaDasCrianças.png.jpeg",
+        imagem:    "Imagens/diaDasCrianças.png.jpeg",
         link:      "#"
     },
     {
@@ -52,7 +52,7 @@ const NOTICIAS = [
         resumo:    "Com música e alegria, a pastoral do EJC vai até o Hospital Regional de Guarabira para trazer palavras de conforto e fé para os hospitalizados e funcionários do Hospital",
         data:      "08/03/2026",
         categoria: "pastoral",
-        imagem:    "açaoSocial.png.jpeg",
+        imagem:    "Imagens/açaoSocial.png.jpeg",
         link:      "#"
     },
     {
@@ -74,7 +74,7 @@ const NOTICIAS = [
         resumo:    "O Crisma jovem acaba de realizar seu retiro este final de semana. Com o intuito de buscar ainda mais o aprofundamento espiritual com Deus",
         data:      "29/01/2026",
         categoria: "evento",
-        imagem:    "retiroCrisma.png.jpeg",
+        imagem:    "Imagens/retiroCrisma.png.jpeg",
         link:      "#"
     },
     {
@@ -89,7 +89,7 @@ const NOTICIAS = [
         resumo:    "No dia 19/03, nossa Igreja celebra a festa de São José. Será celebrado a missa de 19:00 na Matriz de Santo Antônio.",
         data:      "19/03/2026",
         categoria: "evento",
-        imagem:    "saoJose.png.jpeg",
+        imagem:    "Imagens/saoJose.png.jpeg",
         link:      "#"
     }
 ];
