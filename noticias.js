@@ -1,27 +1,19 @@
-/* ================================================================
-   PARÓQUIA SANTO ANTÔNIO — noticias.js
-   ================================================================.
-
+/*
    Campos disponíveis:
-   ┌─────────────┬──────────────────────────────────────────────────┐
-   │ Campo       │ Descrição                                        │
-   ├─────────────┼──────────────────────────────────────────────────┤
-   │ titulo      │ Título da notícia (obrigatório)                  │
-   │ resumo      │ Texto curto de resumo (obrigatório)              │
-   │ data        │ Data no formato "DD/MM/AAAA" (obrigatório)       │
-   │ categoria   │ "comunicado", "evento", "pastoral" ou "novidade" │
-   │ imagem      │ Caminho da imagem (opcional — apague a linha se  │
-   │             │ não tiver foto)                                  │
-   │ link        │ Link para ler mais (opcional)                    │
-   └─────────────┴──────────────────────────────────────────────────┘
+   
+    -titulo:       Título da notícia (obrigatório)                 
+    -resumo        Texto curto de resumo (obrigatório)              
+    -data:         Data no formato "DD/MM/AAAA" (obrigatório)       
+    -categoria:    "comunicado", "evento", "pastoral" ou "novidade" 
+    -imagem:       Caminho da imagem (opcional)                                  
+    -link:         Link para ler mais (opcional)                    
 
    CATEGORIAS DISPONÍVEIS:
    • "comunicado" → azul claro   (informes oficiais, avisos)
    • "evento"     → laranja      (festas, celebrações, datas)
    • "pastoral"   → verde        (pastorais, grupos de apoio)
    • "novidade"   → amarelo      (novidades, melhorias, obras)
-
-================================================================ */
+*/
 
 const NOTICIAS = [
     {
@@ -120,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let categoriaAtiva = 'todos';
     let visiveis       = POR_PAGINA;
 
-    /* Formata a data: "08/01/2025" → "8 jan. 2025" */
+    /* Formata a data*/
     function formatarData(str) {
         const meses = ['jan.','fev.','mar.','abr.','mai.','jun.',
                        'jul.','ago.','set.','out.','nov.','dez.'];
