@@ -1,0 +1,546 @@
+/* ---------- HERO DA PÁGINA ---------- */
+.pastorais-hero {
+    background-color: var(--azul-marinho);
+    border-bottom: 4px solid var(--marrom);
+    padding: 52px 8% 44px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    overflow: hidden;
+}
+
+/* Ornamento decorativo de fundo */
+.pastorais-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 28px,
+        rgba(255,255,255,0.025) 28px,
+        rgba(255,255,255,0.025) 29px
+    );
+    pointer-events: none;
+}
+
+.pastorais-hero-texto {
+    position: relative;
+    z-index: 1;
+}
+
+.pastorais-hero-texto .hero-subtitulo {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 8px;
+    font-family: 'Lato', sans-serif;
+}
+
+.pastorais-hero-texto h1 {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    color: var(--branco);
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.pastorais-hero-desc {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.65);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+}
+
+.pastorais-hero-tags {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+}
+
+.pastorais-hero-tags span {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-family: 'Lato', sans-serif;
+    white-space: nowrap;
+}
+
+/* ---------- CONTEÚDO PRINCIPAL ---------- */
+.pastorais-main {
+    background-color: var(--bege);
+    padding: 0 0 70px;
+}
+
+/* ---------- FILTROS ---------- */
+.pastorais-filtros-wrap {
+    background-color: var(--branco);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 18px 8%;
+    position: sticky;
+    top: 90px;
+    z-index: 100;
+}
+
+.pastorais-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.past-filtro {
+    padding: 7px 18px;
+    border-radius: 50px;
+    border: 1.5px solid rgba(0, 26, 77, 0.2);
+    background: transparent;
+    color: var(--azul-marinho);
+    font-family: 'Lato', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: background var(--transicao), color var(--transicao),
+                border-color var(--transicao), transform var(--transicao);
+}
+
+.past-filtro:hover {
+    background: rgba(0, 26, 77, 0.07);
+    border-color: var(--azul-marinho);
+}
+
+.past-filtro.ativo {
+    background: var(--azul-marinho);
+    color: var(--branco);
+    border-color: var(--azul-marinho);
+}
+
+.past-filtro:active {
+    transform: scale(0.96);
+}
+
+/* ---------- CABEÇALHO DE SEÇÃO ---------- */
+.pastorais-sec-header {
+    padding: 44px 8% 0;
+    margin-bottom: 28px;
+}
+
+.pastorais-sec-titulo {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    color: var(--azul-marinho);
+    border-left: 5px solid var(--marrom);
+    padding-left: 14px;
+    line-height: 1.2;
+}
+
+/* ---------- GRADE DE CARDS ---------- */
+.pastorais-grade {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    padding: 0 8%;
+}
+
+/* ---------- CARD ---------- */
+.past-card {
+    background: var(--branco);
+    border-radius: var(--borda-raio);
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    box-shadow: var(--sombra-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform var(--transicao), box-shadow var(--transicao),
+                border-color var(--transicao);
+    animation: entrarCard 0.3s ease both;
+}
+
+@keyframes entrarCard {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.past-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--sombra-hover);
+}
+
+.past-card.ativo {
+    border-color: var(--marrom);
+    box-shadow: 0 0 0 2px var(--marrom), var(--sombra-hover);
+}
+
+/* Topo colorido do card */
+.past-card-topo {
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Topo com FOTO — cobre toda a área em object-fit: cover */
+.past-card-topo--foto {
+    height: 160px;
+    overflow: hidden;
+    background: var(--bege-escuro);
+}
+
+.past-card-topo--foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.past-card:hover .past-card-topo--foto img {
+    transform: scale(1.05);
+}
+
+.past-card-topo.cor-verde   { background: #e6f4ea; }
+.past-card-topo.cor-laranja { background: #fce8d5; }
+.past-card-topo.cor-azul    { background: #e8f0fe; }
+.past-card-topo.cor-lilas   { background: #eeedfe; }
+.past-card-topo.cor-rosa    { background: #fbeaf0; }
+.past-card-topo.cor-cinza   { background: #f0f0f0; }
+.past-card-topo.cor-dourado { background: #fdf0d5; }
+
+/* Ícone circular */
+.past-card-icone {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.past-card-icone.cor-verde   { background: #c2e6cc; color: #1a5c2a; }
+.past-card-icone.cor-laranja { background: #f8c9a0; color: #7a3a10; }
+.past-card-icone.cor-azul    { background: #b8d1f9; color: #1a3a8f; }
+.past-card-icone.cor-lilas   { background: #cccaf6; color: #3c3489; }
+.past-card-icone.cor-rosa    { background: #f4b8ce; color: #993556; }
+.past-card-icone.cor-cinza   { background: #d4d4d4; color: #444; }
+.past-card-icone.cor-dourado { background: #f5d78e; color: #7a5010; }
+
+/* Corpo do card */
+.past-card-corpo {
+    padding: 16px 18px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Badge de categoria */
+.past-card-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 50px;
+    width: fit-content;
+}
+
+.tag-pastoral  { background: #e6f4ea; color: #1a5c2a; }
+.tag-catequese { background: #fdf0d5; color: #7a5010; }
+.tag-oracao    { background: #e8f0fe; color: #1a3a8f; }
+.tag-juventude { background: #eeedfe; color: #3c3489; }
+
+.past-card-nome {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--azul-marinho);
+    line-height: 1.35;
+    margin: 0;
+}
+
+.past-card-desc {
+    font-size: 0.85rem;
+    color: var(--cinza-texto);
+    line-height: 1.55;
+    flex: 1;
+}
+
+.past-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--marrom);
+    margin-top: 6px;
+    transition: gap var(--transicao), color var(--transicao);
+}
+
+.past-card:hover .past-card-link,
+.past-card.ativo .past-card-link {
+    color: var(--azul-marinho);
+    gap: 8px;
+}
+
+/* ---------- BLOCO DESTAQUE ---------- */
+.pastorais-destaque-wrap {
+    padding: 0 8%;
+}
+
+.pastorais-destaque-wrap .pastorais-sec-header {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.pastorais-destaque {
+    background: var(--branco);
+    border-radius: var(--borda-raio);
+    border: 1px solid rgba(96, 56, 19, 0.2);
+    box-shadow: var(--sombra-card);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    animation: entrarCard 0.3s ease both;
+}
+
+.destaque-foto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+}
+
+/* Destaque com FOTO — preenche toda a coluna */
+.destaque-foto--img {
+    padding: 0;
+    overflow: hidden;
+    background: var(--bege-escuro);
+}
+
+.destaque-foto--img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    min-height: 200px;
+}
+
+.destaque-foto.cor-verde   { background: #e6f4ea; }
+.destaque-foto.cor-laranja { background: #fce8d5; }
+.destaque-foto.cor-azul    { background: #e8f0fe; }
+.destaque-foto.cor-lilas   { background: #eeedfe; }
+.destaque-foto.cor-rosa    { background: #fbeaf0; }
+.destaque-foto.cor-cinza   { background: #f0f0f0; }
+.destaque-foto.cor-dourado { background: #fdf0d5; }
+
+.destaque-info {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-left: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.destaque-info h2 {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--azul-marinho);
+    margin: 0;
+}
+
+.destaque-info p {
+    font-size: 0.9rem;
+    color: var(--cinza-texto);
+    line-height: 1.65;
+    margin: 0;
+}
+
+.destaque-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 2px;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: var(--cinza-texto);
+    font-family: 'Lato', sans-serif;
+}
+
+.meta-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--marrom);
+    flex-shrink: 0;
+}
+
+.destaque-btn-fechar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: rgba(0, 26, 77, 0.5);
+    background: none;
+    border: 1px solid rgba(0, 26, 77, 0.2);
+    padding: 6px 14px;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 4px;
+    width: fit-content;
+    font-family: 'Lato', sans-serif;
+    transition: background var(--transicao), color var(--transicao),
+                border-color var(--transicao);
+}
+
+.destaque-btn-fechar:hover {
+    background: rgba(0, 26, 77, 0.06);
+    color: var(--azul-marinho);
+    border-color: var(--azul-marinho);
+}
+
+/* ---------- CTA ---------- */
+.pastorais-cta {
+    margin: 40px 8% 0;
+    background: var(--azul-marinho);
+    border-radius: var(--borda-raio);
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.pastorais-cta-texto h3 {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--branco);
+    margin-bottom: 4px;
+}
+
+.pastorais-cta-texto p {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-family: 'Lato', sans-serif;
+}
+
+.pastorais-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--marrom);
+    color: var(--branco);
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 11px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background var(--transicao), transform var(--transicao);
+}
+
+.pastorais-cta-btn:hover {
+    background: var(--marrom-claro);
+    transform: translateY(-1px);
+}
+
+/* ---------- ESTADO VAZIO ---------- */
+.pastorais-vazio {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: rgba(0, 26, 77, 0.4);
+}
+
+.pastorais-vazio svg {
+    margin-bottom: 12px;
+    opacity: 0.35;
+}
+
+.pastorais-vazio p {
+    font-size: 0.95rem;
+}
+
+/* ---------- RESPONSIVIDADE ---------- */
+@media (max-width: 900px) {
+    .pastorais-grade {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pastorais-destaque {
+        grid-template-columns: 1fr;
+    }
+
+    .destaque-foto {
+        height: 120px;
+        padding: 20px;
+    }
+
+    .pastorais-hero-tags {
+        display: none;
+    }
+
+    .pastorais-filtros-wrap {
+        top: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .pastorais-hero {
+        padding: 40px 6% 32px;
+    }
+
+    .pastorais-filtros-wrap {
+        padding: 14px 6%;
+    }
+
+    .pastorais-sec-header {
+        padding: 32px 6% 0;
+    }
+
+    .pastorais-grade {
+        grid-template-columns: 1fr;
+        padding: 0 6%;
+    }
+
+    .pastorais-destaque-wrap {
+        padding: 0 6%;
+    }
+
+    .destaque-info {
+        padding: 20px;
+    }
+
+    .pastorais-cta {
+        margin: 32px 6% 0;
+        padding: 22px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

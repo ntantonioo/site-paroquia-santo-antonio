@@ -1,20 +1,3 @@
-/*
-   Campos disponíveis:
-   
-    -titulo:       Título da notícia (obrigatório)                 
-    -resumo        Texto curto de resumo (obrigatório)              
-    -data:         Data no formato "DD/MM/AAAA" (obrigatório)       
-    -categoria:    "comunicado", "evento", "pastoral" ou "novidade" 
-    -imagem:       Caminho da imagem (opcional)                                  
-    -link:         Link para ler mais (opcional)                    
-
-   CATEGORIAS DISPONÍVEIS:
-   • "comunicado" → azul claro   (informes oficiais, avisos)
-   • "evento"     → laranja      (festas, celebrações, datas)
-   • "pastoral"   → verde        (pastorais, grupos de apoio)
-   • "novidade"   → amarelo      (novidades, melhorias, obras)
-*/
-
 const NOTICIAS = [
     {
         titulo:    "Campanha do Ar-Condicionado",
@@ -24,10 +7,10 @@ const NOTICIAS = [
         link:      "#"
     },
     {
-        titulo:    "Festa de Santo Antônio 2026 — Programação completa",
+        titulo:    "Comunicado da Festa de Santo Antônio 2026 — Programação completa",
         resumo:    "A festa do nosso padroeiro já tem data e programação definidas. São nove dias de celebrações, shows e missas solenes.",
         data:      "20/04/2026",
-        categoria: "evento",
+        categoria: "comunicado",
         imagem:    "Imagens/foto.igreja.png.jpeg",
         link:      "#"
     },
@@ -83,7 +66,7 @@ const NOTICIAS = [
         categoria: "evento",
         imagem:    "Imagens/saoJose.png.jpeg",
         link:      "#"
-    }
+    },
 ];
 
 /*

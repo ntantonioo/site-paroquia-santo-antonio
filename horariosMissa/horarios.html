@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="horarios.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+    <title>Horários de Missa — Paróquia Santo Antônio</title>
+</head>
+<body>
+
+    <!-- ===== CABEÇALHO ===== -->
+    <header class="header-container">
+        <div class="logo-box">
+            <img src="../Imagens/emblema.paroquia.png.png" alt="Emblema da Paróquia Santo Antônio">
+            <div class="logo-texto">
+                <span class="logo-nome">Paróquia Santo Antônio</span>
+                <span class="logo-diocese">Diocese de Guarabira · PB</span>
+            </div>
+        </div>
+
+        <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav id="nav-principal">
+            <ul class="menu-principal" id="menu-principal">
+                <li><a href="../santo.antonio.html">Início</a></li>
+                <li class="dropdown">
+                    <a href="#" aria-haspopup="true" aria-expanded="false">
+                        Paróquia <svg class="chevron" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                    <ul class="submenu" role="menu">
+                        <li role="none"><a href="../pastorais/index.html" role="menuitem">Pastorais e Grupos Sociais</a></li>
+                        <li role="none"><a href="#" role="menuitem">Pároco</a></li>
+                        <li role="none"><a href="#" role="menuitem">Padroeiro</a></li>
+                        <li role="none"><a href="#" role="menuitem">História da Paróquia</a></li>
+                    </ul>
+                </li>
+                <li><a href="horarios.html" class="ativo">Horários de Missa</a></li>
+                <li><a href="../santo.antonio.html#noticias">Notícias</a></li>
+                <li><a href="../calendario/calendario.html">Calendário Paroquial</a></li>
+                <li><a href="#">Memorial Frei Damião</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ===== HERO DA PÁGINA ===== -->
+    <section class="pagina-hero" aria-label="Horários de Missa">
+        <div class="pagina-hero-bg"></div>
+        <div class="pagina-hero-overlay"></div>
+        <div class="pagina-hero-conteudo">
+            <p class="hero-subtitulo">Venha celebrar</p>
+            <h1>Horários de Missa</h1>
+            <p class="pagina-hero-desc">Encontre o horário da celebração eucarística que melhor se encaixa na sua semana.</p>
+        </div>
+    </section>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <main class="conteudo-principal" id="conteudo">
+
+        <!-- Aviso especial (opcional — exibido pelo JS quando há missa especial próxima) -->
+        <div class="aviso-especial" id="aviso-especial" hidden>
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M10 2a8 8 0 1 0 0 16A8 8 0 0 0 10 2zm.75 4.25a.75.75 0 0 0-1.5 0v4a.75.75 0 0 0 .22.53l2.5 2.5a.75.75 0 1 0 1.06-1.06L10.75 9.69V6.25z"/>
+            </svg>
+            <span id="aviso-especial-texto"></span>
+        </div>
+
+        <!-- ===== HORÁRIOS SEMANAIS ===== -->
+        <section class="horarios-secao" aria-labelledby="titulo-horarios">
+            <div class="secao-cabecalho">
+                <p class="secao-rotulo">Celebrações</p>
+                <h2 id="titulo-horarios" class="titulo-horarios">Missas Semanais</h2>
+            </div>
+
+            <!-- Dia em destaque (hoje) -->
+            <div class="hoje-destaque" id="hoje-destaque" aria-live="polite">
+                <!-- preenchido pelo JS -->
+            </div>
+
+            <!-- Grade de dias da semana -->
+            <div class="dias-grade" role="list" aria-label="Horários por dia da semana">
+
+                <article class="dia-card" data-dia="0" role="listitem">
+                    <div class="dia-cabecalho">
+                        <span class="dia-nome">Domingo</span>
+                        <span class="dia-abrev">Dom</span>
+                    </div>
+                    <ul class="horarios-lista">
+                        <li class="horario-item">
+                            <span class="horario-hora">6h00</span>
+                            <span class="horario-desc">Missa Matinal</span>
+                        </li>
+                        <li class="horario-item">
+                            <span class="horario-hora">08:00h</span>
+                            <span class="horario-desc"> Missa no Memorial Frei Damião</span>
+                        </li>
+                        <li class="horario-item">
+                            <span class="horario-hora">10:00h</span>
+                            <span class="horario-desc">Missa no Memorial Frei Damião</span>
+                        </li>
+                        <li class="horario-item">
+                            <span class="horario-hora">17:00h</span>
+                            <span class="horario-desc">Missa na Comunidade Nossa Senhora de Fátima</span>
+                        </li>
+                        <li class="horario-item">
+                            <span class="horario-hora">19h00</span>
+                            <span class="horario-desc">Missa Vespertina</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="dia-card" data-dia="1" role="listitem">
+                    <div class="dia-cabecalho">
+                        <span class="dia-nome">Segunda</span>
+                        <span class="dia-abrev">Seg</span>
+                    </div>
+                    <ul class="horarios-lista">
+                        <li class="horario-item">
+                            <span class="horario-hora">7h00</span>
+                            <span class="horario-desc">Missa Matinal</span>
+                        </li>
+                        <li class="horario-item">
+                            <span class="horario-hora">19h00</span>
+                            <span class="horario-desc">Missa Vespertina</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="dia-card" data-dia="2" role="listitem">
+                    <div class="dia-cabecalho">
+                        <span class="dia-nome">Terça</span>
+                        <span class="dia-abrev">Ter</span>
+                    </div>
+                    <ul class="horarios-lista">
+                        <li class="horario-item">
+                            <span class="horario-hora">7h00</span>
+                            <span class="horario-desc">Missa Matinal</span>
+                        </li>
+                        <li class="horario-item">
+                            <span class="horario-hora">19h00</span>
+                            <span class="horario-desc">Missa do Pão</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="dia-card" data-dia="3" role="listitem">
+                    <div class="dia-cabecalho">
+                        <span class="dia-nome">Quarta</span>
+                        <span class="dia-abrev">Qua</span>
+                    </div>
+                    <ul class="horarios-lista">
+                        <li class="horario-item">
+                            <span class="horario-hora">7h00</span>
+                            <span class="horario-desc">Missa Matinal</span>
+                        </li>
+                        <li class="horario-item">
+                            <span class="horario-hora">19h00</span>
+                            <span class="horario-desc">Missa Vespertina</span>
+                        </li>
+                        <li class="horario-item horario-especial">
+                            <span class="horario-hora">19h30</span>
+                            <span class="horario-desc">Mães que Oram
+                                <span class="tag-pastoral">Pastoral</span>
+                            </span>
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="dia-card" data-dia="4" role="listitem">
+                    <div class="dia-cabecalho">
+                        <span class="dia-nome">Quinta</span>
+                        <span class="dia-abrev">Qui</span>
+                    </div>
+                    <ul class="horarios-lista">
+                        <li class="horario-item">
+                            <span class="horario-hora">7h00</span>
+                            <span class="horario-desc">Missa Matinal</span>
+                        </li>
+                        <li class="horario-item">
+                            <span class="horario-hora">19h00</span>
+                            <span class="horario-desc">Missa e Adoração</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="dia-card" data-dia="5" role="listitem">
+                    <div class="dia-cabecalho">
+                        <span class="dia-nome">Sexta</span>
+                        <span class="dia-abrev">Sex</span>
+                    </div>
+                    <ul class="horarios-lista">
+                        <li class="horario-item">
+                            <span class="horario-hora">7h00</span>
+                            <span class="horario-desc">Missa Matinal</span>
+                        </li>
+                        <li class="horario-item">
+                            <span class="horario-hora">19h00</span>
+                            <span class="horario-desc">Missa Vespertina</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="dia-card" data-dia="6" role="listitem">
+                    <div class="dia-cabecalho">
+                        <span class="dia-nome">Sábado</span>
+                        <span class="dia-abrev">Sáb</span>
+                    </div>
+                    <ul class="horarios-lista">
+                        <li class="horario-item">
+                            <span class="horario-hora">7h00</span>
+                            <span class="horario-desc">Missa Votiva de Nossa Senhora</span>
+                        </li>
+                        <li class="horario-item">
+                            <span class="horario-hora">19h00</span>
+                            <span class="horario-desc">Missa Vespertina</span>
+                        </li>
+                        <li class="horario-item">
+                            <span class="horario-hora">16:00h</span>
+                            <span class="horario-desc">Missa no Memorial Frei Damião</span>
+                        </li>
+                    </ul>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ===== CONFISSÕES ===== -->
+        <section class="confissoes-secao" aria-labelledby="titulo-confissoes">
+            <div class="secao-cabecalho">
+                <p class="secao-rotulo">Sacramento</p>
+                <h2 id="titulo-confissoes" class="titulo-horarios">Confissões</h2>
+            </div>
+
+            <div class="confissoes-grade">
+                <div class="confissao-card">
+                    <div class="confissao-icone" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" width="36" height="36" fill="none">
+                            <path d="M24 4C13 4 4 13 4 24s9 20 20 20 20-9 20-20S35 4 24 4z" stroke="currentColor" stroke-width="1.8"/>
+                            <path d="M24 14v10l6 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="confissao-info">
+                        <h3>Após as Missas</h3>
+                        <p>Após o padre terminar as Celebrações</p>
+                    </div>
+                </div>
+
+                <div class="confissao-card">
+                    <div class="confissao-icone" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" width="36" height="36" fill="none">
+                            <rect x="6" y="10" width="36" height="28" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                            <path d="M6 18h36" stroke="currentColor" stroke-width="1.8"/>
+                            <path d="M16 10V6M32 10V6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M14 28h8M14 34h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="confissao-info">
+                        <h3>Quintas-Feiras à Tarde</h3>
+                        <p>Das 14:00 às 16h30</p>
+                    </div>
+                </div>
+
+                <div class="confissao-card confissao-obs">
+                    <div class="confissao-icone" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" width="36" height="36" fill="none">
+                            <circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="1.8"/>
+                            <path d="M24 16v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="24" cy="32" r="1.5" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="confissao-info">
+                        <h3>Agendamento</h3>
+                        <p>Para confissões fora do horário, entre em contato com a secretaria paroquial.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CELEBRAÇÕES ESPECIAIS ===== -->
+        <section class="especiais-secao" aria-labelledby="titulo-especiais">
+            <div class="secao-cabecalho centralizado">
+                <p class="secao-rotulo">Datas especiais</p>
+                <h2 id="titulo-especiais" class="titulo-horarios">Celebrações do Mês</h2>
+            </div>
+
+            <div class="especiais-lista" id="especiais-lista">
+                <!-- preenchido pelo horarios.js -->
+            </div>
+        </section>
+
+        <!-- ===== OBSERVAÇÕES ===== -->
+        <section class="obs-secao" aria-labelledby="titulo-obs">
+            <div class="obs-card">
+                <h2 id="titulo-obs">
+                    <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true" style="flex-shrink:0">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0zM9 9a.75.75 0 0 0 0 1.5h.253a.25.25 0 0 1 .244.304l-.459 2.066A1.75 1.75 0 0 0 10.747 15H11a.75.75 0 0 0 0-1.5h-.253a.25.25 0 0 1-.244-.304l.459-2.066A1.75 1.75 0 0 0 9.253 9H9z" clip-rule="evenodd"/>
+                    </svg>
+                    Observações
+                </h2>
+                <ul class="obs-lista">
+                    <li>Os horários podem sofrer alterações em datas festivas e feriados.</li>
+                    <li>Missas solenes de festa podem ter horários diferenciados — acompanhe a seção de <a href="../santo.antonio.html#noticias">Notícias</a>.</li>
+                    <li>Em caso de dúvida, entre em contato com a secretaria: <strong>(83) 3271-4828</strong>.</li>
+                    <li>Crianças são sempre bem-vindas. A paróquia dispõe de espaço para famílias nas missas das  19:00h aos domingos.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== RODAPÉ ===== -->
+    <footer class="rodape-container" aria-label="Rodapé da Paróquia">
+        <div class="rodape-conteudo">
+
+            <div class="rodape-coluna">
+                <h3 class="titulo-coluna">Doação</h3>
+                <p class="txt-doacao">Faça sua doação ou <strong>oferta generosa</strong></p>
+                <div class="qr-code-area">
+                    <img src="../Imagens/qr-code-paroquia.png" alt="QR Code para doação via Pix" class="qr-code-img">
+                    <p class="pix-handle">@santoantonioguarabira</p>
+                </div>
+            </div>
+
+            <div class="rodape-coluna">
+                <h3 class="titulo-coluna">Diocese de Guarabira</h3>
+                <address>
+                    <p>Paróquia Santo Antônio</p>
+                    <p>Rua José Epaminondas, Bairro Novo</p>
+                    <p>CEP: 58200-000 · Guarabira — PB</p>
+                </address>
+                <p class="contato-destaque">
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 2a1 1 0 0 0-1 1v1.5C2 10.404 6.596 15 12.5 15H14a1 1 0 0 0 1-1v-1.5a1 1 0 0 0-.684-.949l-2-.667a1 1 0 0 0-1.158.48L10.5 12a8.5 8.5 0 0 1-5-5l.636-.658a1 1 0 0 0 .48-1.158l-.667-2A1 1 0 0 0 4.5 2H3z" fill="currentColor"/></svg>
+                    (83) 3271-4828
+                </p>
+                <p class="contato-destaque">
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4zm1 0l5 4.5L13 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    paroquia@santoantonioguarabira.com.br
+                </p>
+            </div>
+
+            <div class="rodape-coluna">
+                <h3 class="titulo-coluna">Fale Conosco</h3>
+                <p class="contato-destaque">
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 2a1 1 0 0 0-1 1v1.5C2 10.404 6.596 15 12.5 15H14a1 1 0 0 0 1-1v-1.5a1 1 0 0 0-.684-.949l-2-.667a1 1 0 0 0-1.158.48L10.5 12a8.5 8.5 0 0 1-5-5l.636-.658a1 1 0 0 0 .48-1.158l-.667-2A1 1 0 0 0 4.5 2H3z" fill="currentColor"/></svg>
+                    (83) 9329-9832
+                </p>
+                <p class="contato-destaque">
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 2a1 1 0 0 0-1 1v1.5C2 10.404 6.596 15 12.5 15H14a1 1 0 0 0 1-1v-1.5a1 1 0 0 0-.684-.949l-2-.667a1 1 0 0 0-1.158.48L10.5 12a8.5 8.5 0 0 1-5-5l.636-.658a1 1 0 0 0 .48-1.158l-.667-2A1 1 0 0 0 4.5 2H3z" fill="currentColor"/></svg>
+                    (83) 9087-0099
+                </p>
+                <div class="redes-sociais">
+                    <a href="https://www.instagram.com/santoantonioguarabira/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Paróquia">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                        Instagram
+                    </a>
+                    <a href="https://www.facebook.com/SantoAntonioGuarabira/" target="_blank" rel="noopener noreferrer" aria-label="Facebook da Paróquia">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        Facebook
+                    </a>
+                    <a href="https://www.youtube.com/@santoantonioguarabira" target="_blank" rel="noopener noreferrer" aria-label="YouTube da Paróquia">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02" fill="white"/></svg>
+                        YouTube
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="rodape-final">
+            <p>&copy; 2024 Paróquia Santo Antônio de Guarabira &mdash; Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script src="horarios.js"></script>
+</body>
+</html>
