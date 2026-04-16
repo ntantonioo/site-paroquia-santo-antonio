@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../memorial/memorial.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+    <title>Memorial Frei Damião — Guarabira PB</title>
+</head>
+<body>
+
+    <!-- ===== CABEÇALHO ===== -->
+    <header class="header-container">
+        <div class="logo-box">
+            <img src="../Imagens/emblema.paroquia.png.png" alt="Emblema da Paróquia Santo Antônio">
+            <div class="logo-texto">
+                <span class="logo-nome">Paróquia Santo Antônio</span>
+                <span class="logo-diocese">Diocese de Guarabira · PB</span>
+            </div>
+        </div>
+
+        <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav id="nav-principal">
+            <ul class="menu-principal" id="menu-principal">
+                <li><a href="../santo.antonio.html">Início</a></li>
+                <li class="dropdown">
+                    <a href="#" aria-haspopup="true" aria-expanded="false">
+                        Paróquia <svg class="chevron" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                    <ul class="submenu" role="menu">
+                        <li role="none"><a href="../pastorais/index.html" role="menuitem">Pastorais e Grupos Sociais</a></li>
+                        <li role="none"><a href="../paroco/paroco.html" role="menuitem">Pároco</a></li>
+                        <li role="none"><a href="#" role="menuitem">Padroeiro</a></li>
+                        <li role="none"><a href="#" role="menuitem">História da Paróquia</a></li>
+                    </ul>
+                </li>
+                <li><a href="../horariosMissa/horarios.html">Horários de Missa</a></li>
+                <li><a href="../santo.antonio.html#noticias">Notícias</a></li>
+                <li><a href="../calendario/calendario.html">Calendário Paroquial</a></li>
+                <li><a href="../memorial/memorial_frei_damiao.html" class="nav-ativo">Memorial Frei Damião</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ===== HERO DO MEMORIAL ===== -->
+    <section class="memorial-hero" aria-label="Memorial Frei Damião">
+        <div class="memorial-hero-bg" role="img" aria-label="Estátua do Frei Damião na Serra da Jurema, Guarabira"></div>
+        <div class="memorial-hero-overlay"></div>
+        <div class="memorial-hero-content">
+            <p class="memorial-hero-rotulo">Santuário Diocesano · Guarabira — PB</p>
+            <h1 class="memorial-hero-titulo">Memorial<br>Frei Damião</h1>
+            <p class="memorial-hero-sub">O Santo das Missões · Servo de Deus</p>
+            <div class="memorial-hero-dados">
+                <div class="dado-item">
+                    <span class="dado-numero">34m</span>
+                    <span class="dado-label">de altura</span>
+                </div>
+                <div class="dado-divisor"></div>
+                <div class="dado-item">
+                    <span class="dado-numero">3ª</span>
+                    <span class="dado-label">maior estátua do Brasil</span>
+                </div>
+                <div class="dado-divisor"></div>
+                <div class="dado-item">
+                    <span class="dado-numero">50mil</span>
+                    <span class="dado-label">fiéis na inauguração</span>
+                </div>
+            </div>
+        </div>
+        <a href="#historia" class="hero-scroll" aria-label="Rolar para o conteúdo">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+    </section>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <main id="historia">
+
+        <!-- SOBRE O SANTUÁRIO -->
+        <section class="memorial-sobre" aria-labelledby="titulo-sobre">
+            <div class="memorial-container">
+                <div class="memorial-texto-bloco">
+                    <p class="secao-rotulo">História</p>
+                    <h2 id="titulo-sobre">Um Monumento de Fé<br>e Devoção Popular</h2>
+                    <p>O Santuário Memorial Frei Damião é um projeto arquitetônico composto por um museu e uma imponente estátua em homenagem ao frade capuchinho <strong>Frei Damião de Bozzano</strong> — o grande missionário do Nordeste brasileiro, conhecido carinhosamente como o Santo das Missões.</p>
+                    <p>Situado na <strong>Serra da Jurema</strong>, em Guarabira (PB), o memorial pode ser visto de qualquer ponto da cidade e oferece, de seu alto, uma vista privilegiada de toda a região num raio de 50 quilômetros.</p>
+                    <p>A inauguração, em <strong>dezembro de 2004</strong>, reuniu mais de 50 mil fiéis. Em 2007, o local foi elevado à categoria de <strong>Santuário Diocesano</strong>, por decreto do então administrador apostólico Dom Jaime Vieira Rocha, passando a celebrar casamentos e batizados.</p>
+                </div>
+                <div class="memorial-destaque-box">
+                    <div class="destaque-icone" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" width="64" height="64" fill="none">
+                            <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+                            <path d="M32 8 L32 56 M20 14 Q32 22 44 14 M20 50 Q32 42 44 50" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            <circle cx="32" cy="18" r="5" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <blockquote class="destaque-citacao">
+                        "Do alto da Serra da Jurema, é possível ver toda a cidade de Guarabira e cidades próximas num raio de 50 quilômetros."
+                    </blockquote>
+                    <p class="destaque-atrib">— Santuário Memorial Frei Damião</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALERIA DE IMAGENS -->
+        <section class="memorial-galeria" aria-labelledby="titulo-galeria">
+            <div class="memorial-container">
+                <div class="memorial-cabecalho-central">
+                    <p class="secao-rotulo">Galeria</p>
+                    <h2 id="titulo-galeria">Conheça o Santuário</h2>
+                </div>
+                <div class="galeria-grade">
+                    <figure class="galeria-item galeria-destaque" aria-label="Vista frontal da estátua de Frei Damião">
+                        <img src="../Imagens/freiDamiao.png" alt="Estátua monumental de Frei Damião na Serra da Jurema" loading="lazy">
+                        <figcaption>Estátua Monumental — 34 metros de altura</figcaption>
+                    </figure>
+                    <figure class="galeria-item" aria-label="Vista panorâmica da cidade de Guarabira a partir do Santuário">
+                        <img src="../Imagens/freidm3.0.jpg" alt="Vista panorâmica de Guarabira a partir do Santuário" loading="lazy">
+                        <figcaption>Vista Panorâmica da Cidade</figcaption>
+                    </figure>
+                    <figure class="galeria-item" aria-label="Interior do Museu do Memorial Frei Damião">
+                        <img src="../Imagens/Capela_do_Santuário_de_Frei_Damião(1).jpg" alt="Museu do Memorial Frei Damião com objetos pessoais do frade" loading="lazy">
+                        <figcaption>Vista Panorâmica da Capela Mãe Rainha</figcaption>
+                    </figure>
+                    <figure class="galeria-item" aria-label="Praça de celebração e fiéis reunidos no Santuário">
+                        <img src="../Imagens/capela.webp" alt="Fiéis reunidos na praça de celebração do Santuário" loading="lazy">
+                        <figcaption>Capela Mãe Rainha</figcaption>
+                    </figure>
+                    <figure class="galeria-item" aria-label="Praça de celebração e fiéis reunidos no Santuário">
+                        <img src="../Imagens/viaSacraestaçao.jpg" alt="Fiéis reunidos na praça de celebração do Santuário" loading="lazy">
+                        <figcaption>Estação do Via Crucis</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- MISSAS E EVENTOS -->
+        <section class="memorial-missas" aria-labelledby="titulo-missas">
+            <div class="memorial-container">
+                <div class="memorial-cabecalho-central">
+                    <p class="secao-rotulo">Liturgia & Agenda</p>
+                    <h2 id="titulo-missas">Missas e Eventos no Santuário</h2>
+                </div>
+                <div class="missas-grade">
+
+                    <!-- HORÁRIOS DE MISSA -->
+                    <div class="missas-bloco">
+                        <div class="missas-bloco-icone" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="36" height="36" fill="none">
+                                <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.8"/>
+                                <path d="M24 14v10l6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3>Horários de Missa</h3>
+                        <ul class="missas-lista" role="list">
+                            <li class="missa-item">
+                                <span class="missa-dia">Domingo</span>
+                                <span class="missa-hora">08h00 · 10h00</span>
+                            </li>
+                            <li class="missa-item">
+                                <span class="missa-dia">Sábado</span>
+                                <span class="missa-hora">16h00</span>
+                            </li>
+                            <li class="missa-item">
+                                <span class="missa-dia">Aberto de Segunda a Sexta para Visitação</span>
+                                <span class="missa-hora">08h00 · 16h00</span>
+                            </li>
+                            <li class="missa-item missa-item-destaque">
+                                <span class="missa-dia">Romaria de Frei Damião<br><small>28/05 à 31/05</small></span>
+                                <span class="missa-hora">Missa de 08h00 · 10h00 · 16h00</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- EVENTOS ANUAIS -->
+                    <div class="missas-bloco">
+                        <div class="missas-bloco-icone" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="36" height="36" fill="none">
+                                <rect x="6" y="10" width="36" height="32" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                                <path d="M6 20h36" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M16 6v8M32 6v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="16" cy="30" r="2" fill="currentColor"/>
+                                <circle cx="24" cy="30" r="2" fill="currentColor"/>
+                                <circle cx="32" cy="30" r="2" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <h3>Eventos Anuais</h3>
+                        <ul class="eventos-lista" role="list">
+                            <li class="evento-item">
+                                <div class="evento-data-box">
+                                    <span class="evento-mes">Mai</span>
+                                    <span class="evento-dia-num">25</span>
+                                </div>
+                                <div class="evento-descricao">
+                                    <strong>Festa de Frei Damião</strong>
+                                    <p>Celebração anual em memória do Santo das Missões, com missa solene, procissão e romaria de fiéis de todo o Nordeste.</p>
+                                </div>
+                            </li>
+                            <li class="evento-item">
+                                <div class="evento-data-box">
+                                    <span class="evento-mes">Out</span>
+                                    <span class="evento-dia-num">04</span>
+                                </div>
+                                <div class="evento-descricao">
+                                    <strong>Dia de São Francisco de Assis</strong>
+                                    <p>Celebração especial em honra ao fundador da Ordem Capuchinha, padroeiro dos capuchinhos que administram o Santuário.</p>
+                                </div>
+                            </li>
+                            <li class="evento-item">
+                                <div class="evento-data-box">
+                                    <span class="evento-mes">Dez</span>
+                                    <span class="evento-dia-num">27</span>
+                                </div>
+                                <div class="evento-descricao">
+                                    <strong>Aniversário do Santuário</strong>
+                                    <p>Comemorações anuais do aniversário de inauguração do Memorial, com missas festivas e programação especial para peregrinos.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- SACRAMENTOS E AGENDAMENTOS -->
+                    <div class="missas-bloco missas-bloco-destaque">
+                        <div class="missas-bloco-icone" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="36" height="36" fill="none">
+                                <path d="M24 6 L24 42 M12 18 L36 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                                <circle cx="24" cy="10" r="4" stroke="currentColor" stroke-width="1.8"/>
+                            </svg>
+                        </div>
+                        <h3>Sacramentos e Agendamentos</h3>
+                        <p>O Santuário celebra <strong>casamentos</strong> e <strong>batizados</strong> mediante agendamento prévio com a secretaria.</p>
+                        <ul class="missas-contato-lista" role="list">
+                            <li>
+                                <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 2a1 1 0 0 0-1 1v1.5C2 10.404 6.596 15 12.5 15H14a1 1 0 0 0 1-1v-1.5a1 1 0 0 0-.684-.949l-2-.667a1 1 0 0 0-1.158.48L10.5 12a8.5 8.5 0 0 1-5-5l.636-.658a1 1 0 0 0 .48-1.158l-.667-2A1 1 0 0 0 4.5 2H3z" fill="currentColor"/></svg>
+                                Secretaria: (83) 3271-4828
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zm.5 3v4H5V8h2V5h1.5z" fill="currentColor"/></svg>
+                                Atendimento: Seg–Sex, 8h–17h
+                            </li>
+                        </ul>
+                        <a href="https://wa.me/5583932998323" target="_blank" rel="noopener noreferrer" class="btn-agendar" aria-label="Agendar sacramento via WhatsApp">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                            Agendar via WhatsApp
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- LINHA DO TEMPO -->
+        <section class="memorial-timeline" aria-labelledby="titulo-timeline">
+            <div class="memorial-container">
+                <div class="memorial-cabecalho-central">
+                    <p class="secao-rotulo">Cronologia</p>
+                    <h2 id="titulo-timeline">Marcos da Construção</h2>
+                </div>
+                <ol class="timeline-lista" aria-label="Linha do tempo do Memorial">
+                    <li class="timeline-item">
+                        <div class="timeline-ano">2000</div>
+                        <div class="timeline-ponto" aria-hidden="true"></div>
+                        <div class="timeline-conteudo">
+                            <h3>Início das obras</h3>
+                            <p>A construção foi iniciada em 27 de março de 2000, fruto da parceria entre a Diocese de Guarabira, a Prefeitura Municipal e o Governo do Estado da Paraíba. A então prefeita Léa Toscano e o deputado estadual Zenóbio Toscano foram fundamentais para a viabilização do projeto.</p>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="timeline-ano">2004</div>
+                        <div class="timeline-ponto" aria-hidden="true"></div>
+                        <div class="timeline-conteudo">
+                            <h3>Inauguração histórica</h3>
+                            <p>Em dezembro de 2004, o Santuário Memorial foi inaugurado com a presença de mais de 50 mil fiéis. O projeto arquitetônico é assinado pelo arquiteto Alexandre Azedo e o Memorial pelo arquiteto paraibano Gilberto Guedes.</p>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="timeline-ano">2007</div>
+                        <div class="timeline-ponto" aria-hidden="true"></div>
+                        <div class="timeline-conteudo">
+                            <h3>Elevado a Santuário Diocesano</h3>
+                            <p>Por decreto do Administrador Apostólico Dom Jaime Vieira Rocha, o Memorial foi elevado à categoria de Santuário Diocesano. O padre Gaspar Rafael Nunes foi nomeado o primeiro reitor do local, que passou a celebrar sacramentos como casamentos e batizados.</p>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <div class="timeline-ano">2013</div>
+                        <div class="timeline-ponto" aria-hidden="true"></div>
+                        <div class="timeline-conteudo">
+                            <h3>Entregue aos Capuchinhos</h3>
+                            <p>Em 29 de abril de 2013, Dom Lucena, bispo de Guarabira, entregou o Santuário aos cuidados da <strong>Ordem dos Frades Menores Capuchinhos</strong> — a mesma ordem da qual Frei Damião fazia parte. Frei José Walden de Oliveira, OFMcap, foi nomeado reitor.</p>
+                        </div>
+                    </li>
+                    <li class="timeline-item timeline-item-atual">
+                        <div class="timeline-ano">Hoje</div>
+                        <div class="timeline-ponto" aria-hidden="true"></div>
+                        <div class="timeline-conteudo">
+                            <h3>Sexto reitor</h3>
+                            <p>Atualmente o Santuário é administrado pelo padre José André da Silva Anselmo, sexto reitor do Memorial. O local segue recebendo peregrinos e turistas de todo o Brasil.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ATRAÇÕES -->
+        <section class="memorial-atracoes" aria-labelledby="titulo-atracoes">
+            <div class="memorial-container">
+                <div class="memorial-cabecalho-central">
+                    <p class="secao-rotulo">Turismo e Fé</p>
+                    <h2 id="titulo-atracoes">O que você encontra no Santuário</h2>
+                </div>
+                <div class="atracoes-grade">
+
+                    <article class="atracao-card atracao-destaque">
+                        <div class="atracao-icone" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="40" height="40" fill="none">
+                                <path d="M24 4 L24 44 M24 4 Q24 4 24 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <ellipse cx="24" cy="12" rx="10" ry="5" stroke="currentColor" stroke-width="1.8"/>
+                                <path d="M14 20 Q24 26 34 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                <path d="M10 32 Q24 40 38 32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Estátua Monumental</h3>
+                        <p>Com aproximadamente <strong>34 metros de altura</strong>, a estátua de Frei Damião é visível de qualquer ponto da cidade e é considerada a <strong>terceira maior estátua do Brasil</strong>, superada apenas pelo Cristo Redentor (RJ) e pelo Alto de Santa Rita de Cássia (RN).</p>
+                    </article>
+
+                    <article class="atracao-card">
+                        <div class="atracao-icone" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="40" height="40" fill="none">
+                                <rect x="6" y="10" width="36" height="28" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                                <path d="M6 18h36M16 10v28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                <circle cx="28" cy="30" r="4" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <h3>Museu</h3>
+                        <p>Montado com consultoria da <strong>Fundação Joaquim Nabuco</strong>, o museu reúne objetos pessoais, fotografias, artigos religiosos e estátuas em tamanho natural que reproduzem aspectos da vida do Santo das Missões.</p>
+                    </article>
+
+                    <article class="atracao-card">
+                        <div class="atracao-icone" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="40" height="40" fill="none">
+                                <path d="M24 6 L28 18 L40 18 L30 26 L34 38 L24 30 L14 38 L18 26 L8 18 L20 18 Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3>Casa de Ex-votos</h3>
+                        <p>Espaço de fé e gratidão, a casa de ex-votos abriga as oferendas e milagres atribuídos à intercessão de Frei Damião, testemunhando a devoção popular de fiéis de todo o Nordeste.</p>
+                    </article>
+
+                    <article class="atracao-card">
+                        <div class="atracao-icone" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="40" height="40" fill="none">
+                                <path d="M24 8 Q30 16 30 24 A6 6 0 0 1 18 24 Q18 16 24 8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 38 Q24 32 36 38" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                <path d="M8 44 h32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Praça de Celebração e Capela</h3>
+                        <p>A praça de celebração comporta grandes multidões de fiéis ao ar livre, com vista para a cidade. A capela interna permite a realização de sacramentos como <strong>casamentos e batizados</strong>.</p>
+                    </article>
+
+                    <article class="atracao-card">
+                        <div class="atracao-icone" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="40" height="40" fill="none">
+                                <path d="M8 40 L40 40" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                <path d="M12 40 L12 20 M36 40 L36 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M12 20 Q24 8 36 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                <path d="M20 40 L20 28 L28 28 L28 40" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <h3>Via Sacra</h3>
+                        <p>Ao longo do percurso de acesso ao Santuário, o visitante percorre todas as <strong>estações da Via Crucis</strong>, obra de artesãos locais, além do Cruzeiro erguido na década de 1960, antes mesmo do Memorial.</p>
+                    </article>
+
+                    <article class="atracao-card">
+                        <div class="atracao-icone" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="40" height="40" fill="none">
+                                <circle cx="24" cy="20" r="10" stroke="currentColor" stroke-width="1.8"/>
+                                <path d="M14 20 Q10 30 8 40 M34 20 Q38 30 40 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M8 40 h32" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                <path d="M20 14 Q24 10 28 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Vista Panorâmica</h3>
+                        <p>Do alto da <strong>Serra da Jurema</strong>, é possível contemplar toda a cidade de Guarabira e as cidades vizinhas num raio de 50 quilômetros — uma experiência única que une turismo, natureza e espiritualidade.</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- LOCALIZAÇÃO -->
+        <section class="memorial-localizacao" aria-labelledby="titulo-local">
+            <div class="memorial-container">
+                <div class="local-grid">
+                    <div class="local-info">
+                        <p class="secao-rotulo">Como chegar</p>
+                        <h2 id="titulo-local">Localização e Acesso</h2>
+                        <p>O Santuário está situado na <strong>Serra da Jurema</strong>, em Guarabira, no Piemonte da Borborema — a 98 km da capital João Pessoa, no estado da Paraíba.</p>
+                        <p>Os dois acessos ao Santuário são <strong>pavimentados e iluminados</strong>, com sinalização das estações da Via Crucis ao longo do percurso.</p>
+                        <ul class="local-lista" role="list">
+                            <li>
+                                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1C5.24 1 3 3.24 3 6c0 3.75 5 9 5 9s5-5.25 5-9c0-2.76-2.24-5-5-5zm0 6.5A1.5 1.5 0 1 1 8 4a1.5 1.5 0 0 1 0 3z" fill="currentColor"/></svg>
+                                Serra da Jurema, Guarabira — PB
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zm.5 3v4H5V8h2V5h1.5z" fill="currentColor"/></svg>
+                                98 km de João Pessoa
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 5h12v8H2z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5 5V3h6v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M8 8v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                Acesso pavimentado e iluminado
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2l1.5 4.5H14l-3.7 2.7 1.4 4.3L8 11l-3.7 2.5 1.4-4.3L2 6.5h4.5z" fill="currentColor"/></svg>
+                                Vista panorâmica de 50 km de raio
+                            </li>
+                        </ul>
+                        <a href="https://maps.google.com/?q=Memorial+Frei+Damião+Guarabira+PB" target="_blank" rel="noopener noreferrer" class="btn-mapa" aria-label="Ver no Google Maps (abre em nova aba)">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            Ver no Google Maps
+                        </a>
+                    </div>
+                    <div class="local-mapa-placeholder" aria-label="Localização do Santuário no mapa">
+                        <div class="mapa-frame">
+                            <iframe
+                                title="Localização do Memorial Frei Damião no Google Maps"
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15837.04!2d-35.4968!3d-6.8552!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7ac4b8f1e3e0001%3A0x0!2sMemorial+Frei+Dami%C3%A3o!5e0!3m2!1spt-BR!2sbr!4v1"
+                                width="100%"
+                                height="100%"
+                                style="border:0;"
+                                allowfullscreen=""
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REITOR / ADMINISTRAÇÃO -->
+        <section class="memorial-administracao" aria-labelledby="titulo-admin">
+            <div class="memorial-container">
+                <div class="memorial-cabecalho-central">
+                    <p class="secao-rotulo">Gestão</p>
+                    <h2 id="titulo-admin">Administração do Santuário</h2>
+                </div>
+                <div class="admin-cards">
+                    <article class="admin-card">
+                        <div class="admin-icone" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="36" height="36" fill="none">
+                                <circle cx="24" cy="16" r="8" stroke="currentColor" stroke-width="1.8"/>
+                                <path d="M8 40c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Reitor Atual</h3>
+                        <p><strong>Pe. José André da Silva Anselmo</strong></p>
+                        <p>Sexto reitor do Memorial Frei Damião</p>
+                    </article>
+                    <article class="admin-card">
+                        <div class="admin-icone" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="36" height="36" fill="none">
+                                <path d="M8 12h32M8 24h32M8 36h20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Ordem Responsável</h3>
+                        <p><strong>Ordem dos Frades Menores Capuchinhos</strong></p>
+                        <p>Desde 29 de abril de 2013, por entrega de Dom Lucena, Bispo de Guarabira</p>
+                    </article>
+                    <article class="admin-card">
+                        <div class="admin-icone" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="36" height="36" fill="none">
+                                <rect x="8" y="8" width="32" height="32" rx="4" stroke="currentColor" stroke-width="1.8"/>
+                                <path d="M16 24h16M24 16v16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Sacramentos</h3>
+                        <p>O Santuário realiza <strong>casamentos e batizados</strong>, conforme decreto de 2007 do Administrador Apostólico Dom Jaime Vieira Rocha</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== RODAPÉ ===== -->
+    <footer class="rodape-container" aria-label="Rodapé da Paróquia">
+        <div class="rodape-conteudo">
+
+            <div class="rodape-coluna">
+                <h3 class="titulo-coluna">Doação</h3>
+                <p class="txt-doacao">Faça sua doação ou <strong>oferta generosa</strong></p>
+                <div class="qr-code-area">
+                    <img src="../Imagens/qr-code-paroquia.png" alt="QR Code para doação via Pix" class="qr-code-img">
+                    <p class="pix-handle">@santoantonioguarabira</p>
+                </div>
+            </div>
+
+            <div class="rodape-coluna">
+                <h3 class="titulo-coluna">Diocese de Guarabira</h3>
+                <address>
+                    <p>Paróquia Santo Antônio</p>
+                    <p>Rua José Epaminondas, Bairro Novo</p>
+                    <p>CEP: 58200-000 · Guarabira — PB</p>
+                </address>
+                <p class="contato-destaque">
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 2a1 1 0 0 0-1 1v1.5C2 10.404 6.596 15 12.5 15H14a1 1 0 0 0 1-1v-1.5a1 1 0 0 0-.684-.949l-2-.667a1 1 0 0 0-1.158.48L10.5 12a8.5 8.5 0 0 1-5-5l.636-.658a1 1 0 0 0 .48-1.158l-.667-2A1 1 0 0 0 4.5 2H3z" fill="currentColor"/></svg>
+                    (83) 3271-4828
+                </p>
+                <p class="contato-destaque">
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4zm1 0l5 4.5L13 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    contato@santoantonioguarabira.org.br
+                </p>
+            </div>
+
+            <div class="rodape-coluna">
+                <h3 class="titulo-coluna">Fale Conosco</h3>
+                <p class="contato-destaque">
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 2a1 1 0 0 0-1 1v1.5C2 10.404 6.596 15 12.5 15H14a1 1 0 0 0 1-1v-1.5a1 1 0 0 0-.684-.949l-2-.667a1 1 0 0 0-1.158.48L10.5 12a8.5 8.5 0 0 1-5-5l.636-.658a1 1 0 0 0 .48-1.158l-.667-2A1 1 0 0 0 4.5 2H3z" fill="currentColor"/></svg>
+                    (83) 9329-9832
+                </p>
+                <div class="redes-sociais">
+                    <a href="https://www.instagram.com/santoantonioguarabira/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Paróquia">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                        Instagram
+                    </a>
+                    <a href="https://www.facebook.com/SantoAntonioGuarabira/" target="_blank" rel="noopener noreferrer" aria-label="Facebook da Paróquia">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        Facebook
+                    </a>
+                    <a href="https://www.youtube.com/@santoantonioguarabira" target="_blank" rel="noopener noreferrer" aria-label="YouTube da Paróquia">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02" fill="white"/></svg>
+                        YouTube
+                    </a>
+                </div>
+            </div>
+
+        </div>
+        <div class="rodape-final">
+            <p>&copy; 2024 Paróquia Santo Antônio de Guarabira &mdash; Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script src="../memorial/memorial.js"></script>
+</body>
+</html>
