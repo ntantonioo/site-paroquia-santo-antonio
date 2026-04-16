@@ -7,6 +7,20 @@ const CELEBRACOES_ESPECIAIS = [
         obs:    "Missa solene na Matriz"
     },
     {
+        dia:    5,
+        mes:    4,
+        titulo: "Festa da Divina Misericórdia",
+        hora:   "06:00 - 19:00",
+        obs:    "Missa Solene na Matriz"
+    },
+    {
+        dia:    13,
+        mes:    5,
+        titulo: "Dia de Nossa Senhora de Fátima",
+        hora:   "19:00",
+        obs:    "Missa Solene na Matriz",
+    },
+    {
         dia:    13,
         mes:    6,
         titulo: "Festa de Santo Antônio — Padroeiro",
