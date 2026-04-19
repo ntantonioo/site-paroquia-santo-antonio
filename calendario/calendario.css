@@ -320,6 +320,15 @@
 .cal-badge.cat-pastoral   { background: #e6f4ea; color: #1a5c2a; }
 .cal-badge.cat-novidade   { background: #fdf0e0; color: #7a5010; }
 .cal-badge.cat-geral      { background: #ebebeb; color: #444; }
+.cal-evento-mini.cat-missa    { background: #7a1a2e; }
+.cal-evento-mini.cat-formacao { background: #5a2a7a; }
+.cal-evento-mini.cat-reuniao  { background: #2a7a7a; }
+.cal-badge.cat-missa    { background: #f5e0e5; color: #7a1a2e; }
+.cal-badge.cat-formacao { background: #ede0f5; color: #5a2a7a; }
+.cal-badge.cat-reuniao  { background: #e0f5f5; color: #2a7a7a; }
+.legenda-missa    { background: #7a1a2e; }
+.legenda-formacao { background: #5a2a7a; }
+.legenda-reuniao  { background: #2a7a7a; }
 
 .cal-evento-nome {
     font-family: 'Cinzel', serif;
@@ -411,3 +420,4 @@
 
     .hero-cal { padding: 36px 5% 32px; }
 }
+

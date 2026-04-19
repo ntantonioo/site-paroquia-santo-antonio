@@ -1,0 +1,697 @@
+/* ---------- HERO ---------- */
+.hero-hist {
+    position: relative;
+    height: 420px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    overflow: hidden;
+}
+
+.hero-hist-bg {
+    position: absolute;
+    inset: 0;
+    background: url('../Imagens/foto.igreja.png.jpeg') center/cover no-repeat;
+    z-index: 0;
+    transform: scale(1.04);
+    transition: transform 8s ease;
+}
+
+.hero-hist:hover .hero-hist-bg {
+    transform: scale(1);
+}
+
+.hero-hist-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(0, 15, 50, 0.88) 0%,
+        rgba(0, 15, 50, 0.60) 55%,
+        rgba(0, 15, 50, 0.25) 100%
+    );
+    z-index: 1;
+}
+
+.hero-hist-texto {
+    position: relative;
+    z-index: 2;
+    color: var(--branco);
+    padding: 0 5% 60px;
+    max-width: 620px;
+}
+
+.hist-rotulo-hero {
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--bege-escuro);
+    opacity: 0.8;
+    margin-bottom: 14px;
+    font-family: 'Lato', sans-serif;
+}
+
+.hero-hist-texto h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 4.5vw, 2.9rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+}
+
+.hero-hist-texto h1 em {
+    font-style: italic;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-weight: 400;
+    color: var(--bege-escuro);
+    display: block;
+    font-size: 1.08em;
+}
+
+.hero-hist-desc {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.78);
+    line-height: 1.65;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 1.05rem;
+}
+
+/* ---------- INTRODUÇÃO ---------- */
+.hist-intro-secao {
+    background: var(--bege);
+    padding: 72px 5%;
+}
+
+.hist-intro-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.hist-intro-texto .secao-rotulo {
+    margin-bottom: 10px;
+}
+
+.hist-intro-texto h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--azul-marinho);
+    margin-bottom: 20px;
+}
+
+.hist-lead {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 1.12rem;
+    line-height: 1.7;
+    color: #444;
+    margin-bottom: 16px;
+}
+
+.hist-intro-texto p:not(.hist-lead):not(.secao-rotulo) {
+    font-size: 0.93rem;
+    color: var(--cinza-texto);
+    line-height: 1.7;
+}
+
+/* ---------- IMAGEM SLOT ---------- */
+.hist-intro-img-wrap {
+    position: relative;
+}
+
+.hist-fig {
+    margin: 0;
+}
+
+.hist-img-slot,
+.galeria-slot {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--borda-raio);
+    background: #ddd;
+    aspect-ratio: 4 / 3;
+}
+
+.hist-img-slot img,
+.galeria-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.galeria-item:hover .galeria-slot img,
+.hist-img-slot:hover img {
+    transform: scale(1.04);
+}
+
+/* Placeholder quando a imagem não carrega */
+.img-slot-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--bege-escuro) 0%, #e8dcc8 100%);
+    color: #a08060;
+    font-size: 0.78rem;
+    text-align: center;
+    padding: 16px;
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+
+/* Ocultar placeholder quando imagem carrega com sucesso — feito via JS */
+
+/* Mostrar placeholder quando imagem falha */
+.hist-img-slot.img-erro .img-slot-placeholder,
+.galeria-slot.img-erro .img-slot-placeholder {
+    opacity: 1;
+}
+
+/* Badge de ano na galeria histórica */
+.galeria-slot::after {
+    content: attr(data-ano);
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(0,15,50,0.75);
+    color: var(--bege-escuro);
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    backdrop-filter: blur(4px);
+}
+
+.galeria-slot:not([data-ano])::after {
+    display: none;
+}
+
+figcaption {
+    font-size: 0.78rem;
+    color: #888;
+    margin-top: 10px;
+    font-style: italic;
+    padding: 0 4px;
+}
+
+.fig-ano {
+    display: inline-block;
+    background: var(--marrom);
+    color: #fff;
+    font-style: normal;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+/* Sombra decorativa na intro */
+.hist-intro-img-wrap::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: -16px;
+    bottom: -16px;
+    border: 2px solid var(--bege-escuro);
+    border-radius: var(--borda-raio);
+    z-index: -1;
+}
+
+/* ---------- PONTOS IMPORTANTES ---------- */
+.hist-pontos-secao {
+    background: var(--azul-marinho);
+    padding: 72px 5%;
+}
+
+.hist-pontos-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.hist-pontos-secao .secao-rotulo {
+    color: var(--bege-escuro);
+    opacity: 0.7;
+}
+
+.hist-pontos-secao h2 {
+    color: var(--branco);
+}
+
+.pontos-grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.ponto-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--borda-raio);
+    padding: 28px 24px;
+    transition: background var(--transicao), transform var(--transicao);
+}
+
+.ponto-card:hover {
+    background: rgba(255,255,255,0.11);
+    transform: translateY(-4px);
+}
+
+.ponto-icone {
+    color: var(--bege-escuro);
+    margin-bottom: 16px;
+    opacity: 0.85;
+}
+
+.ponto-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    color: var(--branco);
+    margin-bottom: 10px;
+}
+
+.ponto-card p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+}
+
+/* ---------- LINHA DO TEMPO ---------- */
+.timeline-secao {
+    background: var(--bege-escuro);
+    padding: 72px 5%;
+}
+
+.timeline-cabecalho {
+    text-align: center;
+    margin-bottom: 52px;
+}
+
+.timeline-cabecalho h2 {
+    color: var(--azul-marinho);
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+}
+
+.timeline {
+    position: relative;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 0 20px;
+}
+
+/* Linha central */
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--marrom), var(--bege-escuro));
+    transform: translateX(-50%);
+}
+
+/* Itens da timeline */
+.tl-item {
+    position: relative;
+    width: 45%;
+    padding: 0 0 40px;
+    animation: fadeUp 0.5s ease both;
+}
+
+.tl-item:nth-child(odd) {
+    margin-left: 0;
+    text-align: right;
+    padding-right: 48px;
+}
+
+.tl-item:nth-child(even) {
+    margin-left: 55%;
+    text-align: left;
+    padding-left: 48px;
+}
+
+/* Ponto na linha */
+.tl-ponto {
+    position: absolute;
+    top: 6px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--marrom);
+    border: 3px solid var(--bege-escuro);
+    box-shadow: 0 0 0 2px var(--marrom);
+    z-index: 1;
+}
+
+.tl-item:nth-child(odd) .tl-ponto {
+    right: -8px;
+    transform: translateX(50%);
+}
+
+.tl-item:nth-child(even) .tl-ponto {
+    left: -8px;
+    transform: translateX(-50%);
+}
+
+.tl-ano {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--marrom);
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.tl-titulo {
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    color: var(--azul-marinho);
+    margin-bottom: 6px;
+    line-height: 1.3;
+}
+
+.tl-desc {
+    font-size: 0.83rem;
+    color: var(--cinza-texto);
+    line-height: 1.6;
+}
+
+/* ---------- GALERIA ---------- */
+.galeria-secao {
+    padding: 72px 5%;
+    background: var(--bege);
+}
+
+.galeria-secao--atual {
+    background: var(--bege-escuro);
+}
+
+.galeria-sub {
+    font-size: 0.9rem;
+    color: var(--cinza-texto);
+    margin-top: 6px;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 1rem;
+    font-style: italic;
+}
+
+.galeria-grade {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 220px;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.galeria-item {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--borda-raio);
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.galeria-item .galeria-slot {
+    flex: 1;
+    aspect-ratio: unset;
+    height: 100%;
+    border-radius: var(--borda-raio) var(--borda-raio) 0 0;
+}
+
+.galeria-item figcaption {
+    background: var(--branco);
+    padding: 8px 12px 10px;
+    border-radius: 0 0 var(--borda-raio) var(--borda-raio);
+    margin-top: 0;
+}
+
+.galeria-item--grande {
+    grid-column: span 2;
+}
+
+/* Overlay hover na galeria */
+.galeria-slot::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 15, 50, 0);
+    transition: background var(--transicao);
+    z-index: 1;
+    border-radius: var(--borda-raio) var(--borda-raio) 0 0;
+}
+
+.galeria-item:hover .galeria-slot::before {
+    background: rgba(0, 15, 50, 0.25);
+}
+
+/* Ícone de lupa no hover */
+.galeria-slot .lupa {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0;
+    z-index: 2;
+    transition: opacity var(--transicao), transform var(--transicao);
+    color: #fff;
+}
+
+.galeria-item:hover .galeria-slot .lupa {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* ---------- CITAÇÃO ---------- */
+.hist-citacao-secao {
+    background: linear-gradient(135deg, #001a4d 0%, #0b2260 100%);
+    padding: 80px 5%;
+    text-align: center;
+}
+
+.hist-citacao-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.citacao-aspas {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 8rem;
+    line-height: 0.5;
+    color: rgba(255,255,255,0.1);
+    display: block;
+    margin-bottom: 24px;
+    user-select: none;
+}
+
+.hist-citacao-inner blockquote {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+    font-style: italic;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.hist-citacao-inner cite {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--bege-escuro);
+    opacity: 0.6;
+    font-style: normal;
+}
+
+/* ---------- LIGHTBOX ---------- */
+.lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 5, 20, 0.96);
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.2s ease;
+}
+
+.lightbox-overlay[hidden] {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.lightbox-conteudo {
+    max-width: min(90vw, 1000px);
+    text-align: center;
+}
+
+.lightbox-conteudo img {
+    max-height: 78vh;
+    max-width: 100%;
+    border-radius: 6px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+.lightbox-legenda {
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    font-style: italic;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 1rem;
+}
+
+.lightbox-fechar {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background var(--transicao);
+    z-index: 10;
+}
+
+.lightbox-fechar:hover {
+    background: rgba(255,255,255,0.22);
+}
+
+.lightbox-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: #fff;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background var(--transicao);
+    z-index: 10;
+}
+
+.lightbox-nav:hover {
+    background: rgba(255,255,255,0.22);
+}
+
+.lightbox-prev { left: 16px; }
+.lightbox-next { right: 16px; }
+
+/* ---------- ANIMAÇÕES ---------- */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- RESPONSIVO ---------- */
+@media (max-width: 900px) {
+    .hist-intro-inner {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .hist-intro-img-wrap::before {
+        display: none;
+    }
+
+    .timeline::before {
+        left: 20px;
+    }
+
+    .tl-item,
+    .tl-item:nth-child(odd),
+    .tl-item:nth-child(even) {
+        width: 100%;
+        margin-left: 0;
+        text-align: left;
+        padding-left: 52px;
+        padding-right: 0;
+    }
+
+    .tl-item:nth-child(odd) .tl-ponto,
+    .tl-item:nth-child(even) .tl-ponto {
+        left: 12px;
+        right: auto;
+        transform: translateX(0);
+    }
+
+    .galeria-grade {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 180px;
+    }
+
+    .galeria-item--grande {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-hist {
+        height: 320px;
+        align-items: center;
+    }
+
+    .hero-hist-texto {
+        padding: 0 5% 30px;
+    }
+
+    .pontos-grade {
+        grid-template-columns: 1fr;
+    }
+
+    .galeria-grade {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+    }
+
+    .galeria-item--grande {
+        grid-column: span 1;
+    }
+
+    .galeria-item .galeria-slot {
+        aspect-ratio: 4 / 3;
+        height: auto;
+    }
+
+    .lightbox-nav {
+        display: none;
+    }
+}

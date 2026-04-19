@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../transmissoes/transmissoes.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+    <title>Transmissões — Paróquia Santo Antônio</title>
+</head>
+<body>
+
+    <!-- ===== CABEÇALHO ===== -->
+    <header class="header-container">
+        <div class="logo-box">
+            <img src="../Imagens/emblema.paroquia.png.png" alt="Emblema da Paróquia Santo Antônio">
+            <div class="logo-texto">
+                <span class="logo-nome">Paróquia Santo Antônio</span>
+                <span class="logo-diocese">Diocese de Guarabira · PB</span>
+            </div>
+        </div>
+
+        <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav id="nav-principal">
+            <ul class="menu-principal" id="menu-principal">
+                <li><a href="../santo.antonio.html">Início</a></li>
+                <li class="dropdown">
+                    <a href="#" aria-haspopup="true" aria-expanded="false">
+                        Paróquia <svg class="chevron" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                    <ul class="submenu" role="menu">
+                        <li role="none"><a href="../pastorais/index.html" role="menuitem">Pastorais e Grupos Sociais</a></li>
+                        <li role="none"><a href="../santo.antonio.html#noticias" role="menuitem">Notícias</a></li>
+                        <li role="none"><a href="../paroco/paroco.html" role="menuitem">Pároco</a></li>
+                        <li role="none"><a href="../padroeiro/padroeiro.html" role="menuitem">Padroeiro</a></li>
+                        <li role="none"><a href="../historia/historia.html" role="menuitem">História da Paróquia</a></li>
+                    </ul>
+                </li>
+                <li><a href="../horariosMissa/horarios.html">Horários de Missa</a></li>
+                <li><a href="transmissoes.html" class="ativo">Transmissões</a></li>
+                <li><a href="../calendario/calendario.html">Calendário Paroquial</a></li>
+                <li><a href="../memorial/memorial_frei_damiao.html">Memorial Frei Damião</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ===== HERO TRANSMISSÕES ===== -->
+    <section class="hero-trans" aria-label="Transmissões ao Vivo e Gravadas">
+        <div class="hero-trans-bg" aria-hidden="true"></div>
+        <div class="hero-trans-texto">
+            <p class="hero-subtitulo">Paróquia Santo Antônio</p>
+            <h1>Transmissões</h1>
+            <p class="hero-trans-desc">Acompanhe nossas missas, celebrações e momentos de fé — ao vivo ou quando quiser.</p>
+        </div>
+        <a href="#conteudo-trans" class="hero-scroll" aria-label="Rolar para o conteúdo">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+    </section>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <main class="conteudo-principal" id="conteudo-trans">
+
+        <!-- ===== AO VIVO (visível somente quando configurado) ===== -->
+        <section class="ao-vivo-secao" id="secao-ao-vivo" aria-labelledby="titulo-ao-vivo">
+            <div class="ao-vivo-pulsador" aria-hidden="true">
+                <span class="pulso"></span>
+                <span class="pulsador-dot"></span>
+            </div>
+            <div class="secao-cabecalho centralizado">
+                <p class="secao-rotulo ao-vivo-rotulo">● Ao Vivo Agora</p>
+                <h2 id="titulo-ao-vivo">Transmissão em Curso</h2>
+            </div>
+            <div class="ao-vivo-player" id="ao-vivo-player">
+                <!-- Preenchido pelo transmissoes.js -->
+            </div>
+        </section>
+
+        <!-- ===== TRANSMISSÕES DA SEMANA ===== -->
+        <section class="trans-semana-secao" aria-labelledby="titulo-semana">
+            <div class="secao-cabecalho">
+                <p class="secao-rotulo">Esta semana</p>
+                <h2 id="titulo-semana">Transmissões da Semana</h2>
+            </div>
+
+            <div class="semana-grade" id="semana-grade" aria-live="polite">
+                <!-- Preenchido pelo transmissoes.js -->
+            </div>
+
+            <div id="semana-vazio" class="trans-vazio oculto">
+                <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <rect x="4" y="8" width="40" height="28" rx="4"/>
+                    <path d="M16 40h16M24 36v4" stroke-linecap="round"/>
+                    <path d="M19 20l7-4 7 4-7 4-7-4z"/>
+                </svg>
+                <p>Nenhuma transmissão registrada nesta semana ainda.</p>
+            </div>
+        </section>
+
+        <!-- ===== ARQUIVO DE TRANSMISSÕES ===== -->
+        <section class="arquivo-secao" aria-labelledby="titulo-arquivo">
+            <div class="secao-cabecalho">
+                <p class="secao-rotulo">Reviva os momentos</p>
+                <h2 id="titulo-arquivo">Arquivo de Transmissões</h2>
+            </div>
+
+            <!-- Filtros -->
+            <div class="trans-filtros" role="group" aria-label="Filtrar transmissões">
+                <button class="filtro-btn ativo" data-tipo="todos">Todas</button>
+                <button class="filtro-btn" data-tipo="missa">Missas</button>
+                <button class="filtro-btn" data-tipo="evento">Eventos</button>
+                <button class="filtro-btn" data-tipo="novena">Novenas</button>
+                <button class="filtro-btn" data-tipo="retiro">Retiros</button>
+            </div>
+
+            <!-- Grade do arquivo -->
+            <div class="arquivo-grade" id="arquivo-grade" aria-live="polite">
+                <!-- Preenchido pelo transmissoes.js -->
+            </div>
+
+            <div class="noticias-rodape">
+                <button class="btn-ver-mais" id="btn-ver-mais-trans" aria-label="Carregar mais transmissões">
+                    Ver mais transmissões
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ===== CANAL DO YOUTUBE ===== -->
+        <section class="canal-secao" aria-labelledby="titulo-canal">
+            <div class="canal-inner">
+                <div class="canal-icone" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" width="52" height="52" fill="currentColor" aria-hidden="true">
+                        <path d="M44.98 12.28a5.56 5.56 0 0 0-3.9-3.92C37.5 7.5 24 7.5 24 7.5s-13.5 0-17.08.86A5.56 5.56 0 0 0 3 12.28 58.2 58.2 0 0 0 2 24a58.2 58.2 0 0 0 1 11.72 5.56 5.56 0 0 0 3.92 3.92C10.5 40.5 24 40.5 24 40.5s13.5 0 17.08-.86a5.56 5.56 0 0 0 3.9-3.92A58.2 58.2 0 0 0 46 24a58.2 58.2 0 0 0-1.02-11.72z"/>
+                        <polygon points="20,30 32,24 20,18" fill="white"/>
+                    </svg>
+                </div>
+                <div class="canal-texto">
+                    <h2 id="titulo-canal">Inscreva-se no Canal</h2>
+                    <p>Ative as notificações e receba avisos toda vez que iniciarmos uma nova transmissão ao vivo.</p>
+                </div>
+                <a href="https://www.youtube.com/@santoantonioguarabira" target="_blank" rel="noopener noreferrer" class="canal-btn" aria-label="Acessar canal no YouTube — abre em nova aba">
+                    Acessar Canal
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== MODAL DE VÍDEO ===== -->
+    <div class="modal-overlay" id="modal-video" role="dialog" aria-modal="true" aria-label="Assistir transmissão" hidden>
+        <div class="modal-box">
+            <button class="modal-fechar" id="modal-fechar" aria-label="Fechar vídeo">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div class="modal-titulo-wrap">
+                <h3 class="modal-titulo" id="modal-titulo"></h3>
+                <span class="modal-data" id="modal-data"></span>
+            </div>
+            <div class="modal-player" id="modal-player"></div>
+        </div>
+    </div>
+
+    <!-- ===== RODAPÉ ===== -->
+    <footer class="rodape-container" aria-label="Rodapé da Paróquia">
+        <div class="rodape-conteudo">
+
+            <div class="rodape-coluna">
+                <h3 class="titulo-coluna">Doação</h3>
+                <p class="txt-doacao">Faça sua doação ou <strong>oferta generosa</strong></p>
+                <div class="qr-code-area">
+                    <img src="../Imagens/qr-code-paroquia.png" alt="QR Code para doação via Pix" class="qr-code-img">
+                    <p class="pix-handle">@santoantonioguarabira</p>
+                </div>
+            </div>
+
+            <div class="rodape-coluna">
+                <h3 class="titulo-coluna">Diocese de Guarabira</h3>
+                <address>
+                    <p>Paróquia Santo Antônio</p>
+                    <p>Rua José Epaminondas, Bairro Novo</p>
+                    <p>CEP: 58200-000 · Guarabira — PB</p>
+                </address>
+                <p class="contato-destaque">
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 2a1 1 0 0 0-1 1v1.5C2 10.404 6.596 15 12.5 15H14a1 1 0 0 0 1-1v-1.5a1 1 0 0 0-.684-.949l-2-.667a1 1 0 0 0-1.158.48L10.5 12a8.5 8.5 0 0 1-5-5l.636-.658a1 1 0 0 0 .48-1.158l-.667-2A1 1 0 0 0 4.5 2H3z" fill="currentColor"/></svg>
+                    (83) 3271-4828
+                </p>
+                <p class="contato-destaque">
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4zm1 0l5 4.5L13 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    contato@santoantonioguarabira.org.br
+                </p>
+            </div>
+
+            <div class="rodape-coluna">
+                <h3 class="titulo-coluna">Fale Conosco</h3>
+                <p class="contato-destaque">
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 2a1 1 0 0 0-1 1v1.5C2 10.404 6.596 15 12.5 15H14a1 1 0 0 0 1-1v-1.5a1 1 0 0 0-.684-.949l-2-.667a1 1 0 0 0-1.158.48L10.5 12a8.5 8.5 0 0 1-5-5l.636-.658a1 1 0 0 0 .48-1.158l-.667-2A1 1 0 0 0 4.5 2H3z" fill="currentColor"/></svg>
+                    (83) 9329-9832
+                </p>
+                <p class="contato-destaque">
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 2a1 1 0 0 0-1 1v1.5C2 10.404 6.596 15 12.5 15H14a1 1 0 0 0 1-1v-1.5a1 1 0 0 0-.684-.949l-2-.667a1 1 0 0 0-1.158.48L10.5 12a8.5 8.5 0 0 1-5-5l.636-.658a1 1 0 0 0 .48-1.158l-.667-2A1 1 0 0 0 4.5 2H3z" fill="currentColor"/></svg>
+                    (83) 9087-0099
+                </p>
+                <div class="redes-sociais">
+                    <a href="https://www.instagram.com/santoantonioguarabira/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Paróquia">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                        Instagram
+                    </a>
+                    <a href="https://www.facebook.com/SantoAntonioGuarabira/" target="_blank" rel="noopener noreferrer" aria-label="Facebook da Paróquia">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        Facebook
+                    </a>
+                    <a href="https://www.youtube.com/@santoantonioguarabira" target="_blank" rel="noopener noreferrer" aria-label="YouTube da Paróquia">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02" fill="white"/></svg>
+                        YouTube
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="rodape-final">
+            <p>&copy; 2024 Paróquia Santo Antônio de Guarabira &mdash; Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script src="../transmissoes/transmissoes.js"></script>
+</body>
+</html>

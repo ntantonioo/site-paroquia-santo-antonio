@@ -41,13 +41,14 @@
                     </a>
                     <ul class="submenu" role="menu">
                         <li role="none"><a href="../pastorais/index.html" role="menuitem">Pastorais e Grupos Sociais</a></li>
+                        <li role="none"><a href="../santo.antonio.html#noticias" role="menuitem">Noticias</a></li>
                         <li role="none"><a href="../paroco/paroco.html" role="menuitem">Pároco</a></li>
-                        <li role="none"><a href="#" role="menuitem">Padroeiro</a></li>
-                        <li role="none"><a href="#" role="menuitem">História da Paróquia</a></li>
+                        <li role="none"><a href="../padroeiro/padroeiro.html" role="menuitem">Padroeiro</a></li>
+                        <li role="none"><a href="../historia/historia.html" role="menuitem">História da Paróquia</a></li>
                     </ul>
                 </li>
                 <li><a href="../horariosMissa/horarios.html">Horários de Missa</a></li>
-                <li><a href="../santo.antonio.html#noticias">Notícias</a></li>
+                <li><a href="../transmissoes/transmissoes.html">Transmissões</a></li>
                 <li><a href="calendario.html" class="ativo-nav">Calendário Paroquial</a></li>
                 <li><a href="../memorial/memorial_frei_damiao.html">Memorial Frei Damião</a></li>
             </ul>
@@ -98,20 +99,25 @@
 
             <div class="cal-legenda" aria-label="Legenda de categorias">
                 <div class="cal-legenda-item">
-                    <div class="cal-legenda-cor legenda-comunicado"></div>
-                    <span>Comunicado</span>
+                    <div class="cal-legenda-cor legenda-missa"></div><span>Missas</span>
                 </div>
                 <div class="cal-legenda-item">
-                    <div class="cal-legenda-cor legenda-evento"></div>
-                    <span>Evento</span>
+                    <div class="cal-legenda-cor legenda-evento"></div><span>Eventos</span>
                 </div>
                 <div class="cal-legenda-item">
-                    <div class="cal-legenda-cor legenda-pastoral"></div>
-                    <span>Pastoral</span>
+                    <div class="cal-legenda-cor legenda-pastoral"></div><span>Pastorais</span>
                 </div>
                 <div class="cal-legenda-item">
-                    <div class="cal-legenda-cor legenda-novidade"></div>
-                    <span>Novidade</span>
+                    <div class="cal-legenda-cor legenda-comunicado"></div><span>Comunicados</span>
+                </div>
+                <div class="cal-legenda-item">
+                    <div class="cal-legenda-cor legenda-formacao"></div><span>Formações</span>
+                </div>
+                <div class="cal-legenda-item">
+                    <div class="cal-legenda-cor legenda-reuniao"></div><span>Reuniões</span>
+                </div>
+                <div class="cal-legenda-item">
+                    <div class="cal-legenda-cor legenda-novidade"></div><span>Novidades</span>
                 </div>
             </div>
         </section>
@@ -123,11 +129,14 @@
 
             <!-- aria-pressed inicial definido em todos os botões -->
             <div class="cal-filtros" role="group" aria-label="Filtrar eventos por categoria">
-                <button class="cal-filtro-btn ativo" data-cat="todos"       aria-pressed="true" >Todos</button>
-                <button class="cal-filtro-btn"        data-cat="comunicado" aria-pressed="false">Comunicados</button>
-                <button class="cal-filtro-btn"        data-cat="evento"     aria-pressed="false">Eventos</button>
-                <button class="cal-filtro-btn"        data-cat="pastoral"   aria-pressed="false">Pastorais</button>
-                <button class="cal-filtro-btn"        data-cat="novidade"   aria-pressed="false">Novidades</button>
+                    <button class="cal-filtro-btn ativo" data-cat="todos"       aria-pressed="true" >Todos</button>
+                    <button class="cal-filtro-btn"        data-cat="missa"      aria-pressed="false">Missas</button>
+                    <button class="cal-filtro-btn"        data-cat="evento"     aria-pressed="false">Eventos</button>
+                    <button class="cal-filtro-btn"        data-cat="pastoral"   aria-pressed="false">Pastorais</button>
+                    <button class="cal-filtro-btn"        data-cat="comunicado" aria-pressed="false">Comunicados</button>
+                    <button class="cal-filtro-btn"        data-cat="formacao"   aria-pressed="false">Formação</button>
+                    <button class="cal-filtro-btn"        data-cat="reuniao"    aria-pressed="false">Reuniões</button>
+                    <button class="cal-filtro-btn"        data-cat="novidade"   aria-pressed="false">Novidades</button>
             </div>
 
             <div class="cal-lista" id="cal-lista" aria-live="polite" aria-atomic="false"></div>
@@ -208,6 +217,7 @@
 
     <script src="../noticias.js"></script>
     <script src="../script.js"></script>
+    <script src="../calendario/eventos.js"></script>
     <script src="../calendario/calendario.js"></script>
 
 </body>

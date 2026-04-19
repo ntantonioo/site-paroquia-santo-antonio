@@ -9,20 +9,48 @@ document.addEventListener('DOMContentLoaded', () => {
         'jan','fev','mar','abr','mai','jun',
         'jul','ago','set','out','nov','dez'
     ];
-    const LABELS_CAT = {
-        comunicado: 'Comunicado',
-        evento:     'Evento',
-        pastoral:   'Pastoral',
-        novidade:   'Novidade',
-        geral:      'Geral'
-    };
+
+    /*
+     * Usa LABELS_CAT_CALENDARIO de eventos.js se disponível,
+     * caso contrário usa fallback.
+     */
+    const LABELS_CAT = (typeof LABELS_CAT_CALENDARIO !== 'undefined')
+        ? LABELS_CAT_CALENDARIO
+        : {
+            missa:      'Missa',
+            evento:     'Evento',
+            pastoral:   'Pastoral',
+            comunicado: 'Comunicado',
+            novidade:   'Novidade',
+            formacao:   'Formação',
+            reuniao:    'Reunião',
+            geral:      'Geral'
+        };
+
+    const CORES_CAT = (typeof CORES_CAT_CALENDARIO !== 'undefined')
+        ? CORES_CAT_CALENDARIO
+        : {};
+
+    /* ===== FONTE DE DADOS =====
+     *
+     * Prioridade:
+     *  1. EVENTOS_CALENDARIO (eventos.js do calendário) — eventos específicos
+     *  2. NOTICIAS (noticias.js) — notícias gerais, como fallback
+     *
+     * Se quiser usar APENAS eventos.js, remova o trecho "|| NOTICIAS || []".
+     */
+    function fonteDeEventos() {
+        const especificos = (typeof EVENTOS_CALENDARIO !== 'undefined') ? EVENTOS_CALENDARIO : [];
+        const gerais      = (typeof NOTICIAS !== 'undefined')           ? NOTICIAS           : [];
+        return [...especificos, ...gerais];
+    }
 
     /* ===== ESTADO ===== */
     const hoje = new Date();
     let anoAtual       = hoje.getFullYear();
     let mesAtual       = hoje.getMonth();   // 0-based
     let filtroAtivo    = 'todos';
-    let diaSelecionado = null;              // null = exibir todos do mês
+    let diaSelecionado = null;
 
     /* ===== UTILITÁRIOS ===== */
 
@@ -32,12 +60,66 @@ document.addEventListener('DOMContentLoaded', () => {
         return new Date(parseInt(a), parseInt(m) - 1, parseInt(d));
     }
 
-    /** Retorna todos os eventos de NOTICIAS filtrados por categoria, ordenados por data */
+    /**
+     * Expande eventos recorrentes para o mês/ano visível.
+     * Retorna array com todos os eventos (incluindo cópias recorrentes)
+     * que ocorrem no mês anoAtual/mesAtual.
+     */
+    function expandirRecorrencias(eventos, mes, ano) {
+        const resultado = [];
+        const diasNoMes = new Date(ano, mes + 1, 0).getDate();
+
+        eventos.forEach(n => {
+            const base = parsarData(n.data);
+
+            if (!n.recorrencia) {
+                // Evento simples — inclui só se cair no mês visível
+                if (base.getMonth() === mes && base.getFullYear() === ano) {
+                    resultado.push({ ...n, _date: base });
+                }
+                return;
+            }
+
+            // Evento recorrente — gera ocorrências para o mês visível
+            if (n.recorrencia === 'semanal') {
+                const diaSemanaBase = base.getDay();
+                for (let d = 1; d <= diasNoMes; d++) {
+                    const candidato = new Date(ano, mes, d);
+                    // Inclui somente a partir da data original
+                    if (candidato >= base && candidato.getDay() === diaSemanaBase) {
+                        resultado.push({ ...n, _date: candidato });
+                    }
+                }
+            } else if (n.recorrencia === 'mensal') {
+                const diaDoMes = base.getDate();
+                if (diaDoMes <= diasNoMes) {
+                    const candidato = new Date(ano, mes, diaDoMes);
+                    if (candidato >= base) {
+                        resultado.push({ ...n, _date: candidato });
+                    }
+                }
+            } else if (n.recorrencia === 'anual') {
+                if (base.getMonth() === mes) {
+                    const candidato = new Date(ano, mes, base.getDate());
+                    if (candidato >= base) {
+                        resultado.push({ ...n, _date: candidato });
+                    }
+                }
+            }
+        });
+
+        return resultado;
+    }
+
+    /** Retorna todos os eventos filtrados por categoria, ordenados por data */
     function eventosFiltrados() {
-        return (typeof NOTICIAS !== 'undefined' ? NOTICIAS : [])
+        const todos = fonteDeEventos()
             .map(n => ({ ...n, _date: parsarData(n.data) }))
-            .filter(n => filtroAtivo === 'todos' || n.categoria === filtroAtivo)
             .sort((a, b) => a._date - b._date);
+
+        return filtroAtivo === 'todos'
+            ? todos
+            : todos.filter(n => n.categoria === filtroAtivo);
     }
 
     /** Retorna os eventos de um dia específico (respeitando filtro de categoria) */
@@ -56,19 +138,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
         titulo.textContent = `${MESES[mesAtual]} ${anoAtual}`;
 
-        const primeiroDia  = new Date(anoAtual, mesAtual, 1).getDay();       // 0 = Domingo
+        const primeiroDia  = new Date(anoAtual, mesAtual, 1).getDay();
         const ultimoDia    = new Date(anoAtual, mesAtual + 1, 0).getDate();
         const ultimoMesAnt = new Date(anoAtual, mesAtual, 0).getDate();
 
-        // Monta mapa { dia: [eventos] } apenas para o mês visível
+        // Expande recorrências no mês visível
+        const eventosDoMes = expandirRecorrencias(fonteDeEventos(), mesAtual, anoAtual);
+
+        // Aplica filtro de categoria
+        const eventosFiltradosMes = filtroAtivo === 'todos'
+            ? eventosDoMes
+            : eventosDoMes.filter(n => n.categoria === filtroAtivo);
+
+        // Monta mapa { dia: [eventos] }
         const mapaEventos = {};
-        (typeof NOTICIAS !== 'undefined' ? NOTICIAS : []).forEach(n => {
-            const d = parsarData(n.data);
-            if (d.getMonth() === mesAtual && d.getFullYear() === anoAtual) {
-                const key = d.getDate();
-                if (!mapaEventos[key]) mapaEventos[key] = [];
-                mapaEventos[key].push(n);
-            }
+        eventosFiltradosMes.forEach(n => {
+            const key = n._date.getDate();
+            if (!mapaEventos[key]) mapaEventos[key] = [];
+            mapaEventos[key].push(n);
         });
 
         let html = '';
@@ -78,7 +165,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const pos = i - primeiroDia;
 
             if (pos < 0) {
-                // Dias do mês anterior
                 const d = ultimoMesAnt + pos + 1;
                 html += `
                 <div class="cal-celula outro-mes" role="gridcell" aria-label="Dia ${d} do mês anterior">
@@ -86,7 +172,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>`;
 
             } else if (pos >= ultimoDia) {
-                // Dias do mês seguinte
                 const d = pos - ultimoDia + 1;
                 html += `
                 <div class="cal-celula outro-mes" role="gridcell" aria-label="Dia ${d} do próximo mês">
@@ -109,15 +194,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     selecionado ? 'selecionada' : ''
                 ].filter(Boolean).join(' ');
 
-                // Mini-etiquetas (máx. 2) respeitando o filtro ativo
-                const dotsFiltrados = eventos
-                    .filter(n => filtroAtivo === 'todos' || n.categoria === filtroAtivo)
-                    .slice(0, 2)
-                    .map(n => {
-                        const cat   = n.categoria || 'geral';
-                        const label = (n.titulo || '').split(' ').slice(0, 2).join(' ');
-                        return `<span class="cal-evento-mini cat-${cat}" title="${n.titulo}">${label}</span>`;
-                    }).join('');
+                // Mini-etiquetas (máx. 2)
+                const dots = eventos.slice(0, 2).map(n => {
+                    const cat   = n.categoria || 'geral';
+                    const cor   = CORES_CAT[cat] ? `style="background:${CORES_CAT[cat]}"` : '';
+                    const label = (n.titulo || '').split(' ').slice(0, 2).join(' ');
+                    return `<span class="cal-evento-mini cat-${cat}" ${cor} title="${n.titulo}">${label}</span>`;
+                }).join('');
 
                 html += `
                 <div class="${classes}"
@@ -125,7 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
                      aria-label="${d} de ${MESES[mesAtual]}${ehHoje ? ', hoje' : ''}${temEvento ? ', tem eventos' : ''}"
                      ${temEvento ? `data-dia="${d}" tabindex="0"` : ''}>
                     <span class="cal-num${ehDomingo ? ' domingo-num' : ''}">${d}</span>
-                    ${dotsFiltrados ? `<div class="cal-eventos-dots">${dotsFiltrados}</div>` : ''}
+                    ${dots ? `<div class="cal-eventos-dots">${dots}</div>` : ''}
                 </div>`;
             }
         }
@@ -137,7 +220,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const d = parseInt(cel.dataset.dia);
 
             cel.addEventListener('click', () => {
-                // Segundo clique no mesmo dia deseleciona
                 diaSelecionado = diaSelecionado === d ? null : d;
                 renderizarCalendario();
                 renderizarLista();
@@ -160,10 +242,13 @@ document.addEventListener('DOMContentLoaded', () => {
         let eventos;
 
         if (diaSelecionado !== null) {
-            eventos = eventosDoDia(diaSelecionado, mesAtual, anoAtual);
+            // Expande recorrências e filtra pelo dia selecionado
+            const expanded = expandirRecorrencias(fonteDeEventos(), mesAtual, anoAtual);
+            eventos = (filtroAtivo === 'todos' ? expanded : expanded.filter(n => n.categoria === filtroAtivo))
+                .filter(n => n._date.getDate() === diaSelecionado)
+                .sort((a, b) => a._date - b._date);
             titulo.textContent = `${diaSelecionado} de ${MESES[mesAtual]}`;
         } else {
-            // Sem dia selecionado → exibe todos os eventos filtrados por categoria
             eventos = eventosFiltrados();
             titulo.textContent = filtroAtivo === 'todos'
                 ? 'Todos os eventos'
@@ -188,6 +273,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const cat    = n.categoria || 'geral';
             const lab    = LABELS_CAT[cat] || cat;
             const delay  = i * 50;
+            const corBox = CORES_CAT[cat] ? `style="background:${CORES_CAT[cat]}"` : '';
+
+            const recorrenciaTag = n.recorrencia
+                ? `<span class="cal-badge" style="background:#f0f0f0;color:#555;font-size:.6rem">
+                       ↻ ${n.recorrencia}
+                   </span>`
+                : '';
+
             const linkHTML = n.link
                 ? `<a href="${n.link}" class="cal-evento-link" aria-label="Ver mais sobre ${n.titulo}">
                        Ver mais
@@ -199,13 +292,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
             return `
             <article class="cal-evento-card" style="animation-delay:${delay}ms">
-                <div class="cal-evento-data-box">
+                <div class="cal-evento-data-box" ${corBox}>
                     <span class="cal-evento-dia-num">${String(d.getDate()).padStart(2, '0')}</span>
                     <span class="cal-evento-mes-abrev">${MESES_ABREV[d.getMonth()]} ${d.getFullYear()}</span>
                 </div>
                 <div class="cal-evento-info">
                     <div class="cal-evento-topo">
                         <span class="cal-badge cat-${cat}">${lab}</span>
+                        ${recorrenciaTag}
                     </div>
                     <div class="cal-evento-nome" title="${n.titulo}">${n.titulo}</div>
                     <p class="cal-evento-resumo">${n.resumo}</p>

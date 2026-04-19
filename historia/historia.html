@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="historia.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,300&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <title>História da Paróquia — Santo Antônio · Guarabira</title>
+</head>
+<body>
+
+    <!-- ===== CABEÇALHO ===== -->
+    <header class="header-container">
+        <div class="logo-box">
+            <img src="../Imagens/emblema.paroquia.png.png" alt="Emblema da Paróquia Santo Antônio">
+            <div class="logo-texto">
+                <span class="logo-nome">Paróquia Santo Antônio</span>
+                <span class="logo-diocese">Diocese de Guarabira · PB</span>
+            </div>
+        </div>
+
+        <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav id="nav-principal">
+            <ul class="menu-principal" id="menu-principal">
+                <li><a href="../santo.antonio.html">Início</a></li>
+                <li class="dropdown">
+                    <a href="#" aria-haspopup="true" aria-expanded="false">
+                        Paróquia <svg class="chevron" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                    <ul class="submenu" role="menu">
+                        <li role="none"><a href="../pastorais/index.html" role="menuitem">Pastorais e Grupos Sociais</a></li>
+                        <li role="none"><a href="../santo.antonio.html#noticias" role="menuitem">Notícias</a></li>
+                        <li role="none"><a href="../paroco/paroco.html" role="menuitem">Pároco</a></li>
+                        <li role="none"><a href="../padroeiro/padroeiro.html" role="menuitem">Padroeiro</a></li>
+                        <li role="none"><a href="historia.html" role="menuitem" class="ativo">História da Paróquia</a></li>
+                    </ul>
+                </li>
+                <li><a href="../horariosMissa/horarios.html">Horários de Missa</a></li>
+                <li><a href="../transmissoes/transmissoes.html">Transmissões</a></li>
+                <li><a href="../calendario/calendario.html">Calendário Paroquial</a></li>
+                <li><a href="../memorial/memorial_frei_damiao.html">Memorial Frei Damião</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero-hist" aria-label="História da Paróquia">
+        <div class="hero-hist-bg" aria-hidden="true"></div>
+        <div class="hero-hist-overlay" aria-hidden="true"></div>
+        <div class="hero-hist-texto">
+            <p class="hist-rotulo-hero">Desde os primórdios</p>
+            <h1>História da<br><em>Paróquia Santo Antônio</em></h1>
+            <p class="hero-hist-desc">Uma comunidade de fé enraizada no coração de Guarabira, guardiã de memórias e tradições que atravessam gerações.</p>
+        </div>
+        <a href="#historia-conteudo" class="hero-scroll" aria-label="Rolar para o conteúdo">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+    </section>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <main id="historia-conteudo">
+
+        <!-- ===== INTRODUÇÃO ===== -->
+        <section class="hist-intro-secao" aria-labelledby="titulo-intro">
+            <div class="hist-intro-inner">
+                <div class="hist-intro-texto">
+                    <p class="secao-rotulo">Nossa origem</p>
+                    <h2 id="titulo-intro">Uma história de fé e comunidade</h2>
+                    <p class="hist-lead">A Paróquia Santo Antônio, localizada no Bairro Novo em Guarabira (PB), é uma das paróquias integrantes da Diocese de Guarabira, criada em 1980. Com registros fotográficos importantes desde a década de 1960, a Igreja Matriz consolidou-se como um dos grandes centros de fé do interior paraibano.</p>
+                    <p>Frequentemente associada ao Centro de Pastoral Paulo VI, situado ao lado, a paróquia construiu ao longo das décadas uma identidade marcada pela devoção ao seu padroeiro e pelo serviço à comunidade — uma história que continua sendo escrita a cada geração.</p>
+                </div>
+                <div class="hist-intro-img-wrap">
+                    <!-- IMAGEM ATUAL DA FACHADA DA IGREJA -->
+                    <figure class="hist-fig">
+                        <div class="hist-img-slot" data-legenda="Fachada atual da Igreja Matriz de Santo Antônio">
+                            <img src="../Imagens/igreja.png" alt="Fachada atual da Igreja Matriz de Santo Antônio" loading="lazy"
+                                 onerror="this.parentElement.classList.add('img-erro')">
+                            <div class="img-slot-placeholder" aria-hidden="true">
+                                <svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="8" width="40" height="32" rx="3"/><path d="M4 30l10-10 8 8 6-6 10 10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="19" r="3"/></svg>
+                                <span>Fachada atual da Igreja Matriz</span>
+                            </div>
+                        </div>
+                        <figcaption>Igreja Matriz de Santo Antônio — Guarabira, PB</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PONTOS IMPORTANTES ===== -->
+        <section class="hist-pontos-secao" aria-labelledby="titulo-pontos">
+            <div class="hist-pontos-inner">
+                <div class="secao-cabecalho centralizado">
+                    <p class="secao-rotulo">Em destaque</p>
+                    <h2 id="titulo-pontos">Pontos Importantes</h2>
+                </div>
+                <div class="pontos-grade">
+
+                    <article class="ponto-card">
+                        <div class="ponto-icone" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6">
+                                <path d="M24 4C15.16 4 8 11.16 8 20c0 12 16 24 16 24s16-12 16-24c0-8.84-7.16-16-16-16z"/>
+                                <circle cx="24" cy="20" r="5"/>
+                            </svg>
+                        </div>
+                        <h3>Localização</h3>
+                        <p>Situada no Bairro Novo, área central da história da paróquia e da cidade de Guarabira.</p>
+                    </article>
+
+                    <article class="ponto-card">
+                        <div class="ponto-icone" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6">
+                                <path d="M12 6h24v36H12zM20 6V2h8v4M17 14h14M17 20h14M17 26h8"/>
+                                <path d="M24 6v36"/>
+                            </svg>
+                        </div>
+                        <h3>Contexto Diocesano</h3>
+                        <p>Integrante da Diocese de Guarabira, instalada em 27 de dezembro de 1981, desmembrada da Arquidiocese da Paraíba.</p>
+                    </article>
+
+                    <article class="ponto-card">
+                        <div class="ponto-icone" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6">
+                                <circle cx="24" cy="16" r="8"/>
+                                <path d="M8 40c0-8.84 7.16-16 16-16s16 7.16 16 16"/>
+                            </svg>
+                        </div>
+                        <h3>Comunidade e Devoção</h3>
+                        <p>Paróquia ativa, com forte presença na celebração de festas religiosas e tradições que atravessam décadas.</p>
+                    </article>
+
+                    <article class="ponto-card">
+                        <div class="ponto-icone" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6">
+                                <rect x="6" y="14" width="16" height="28" rx="2"/>
+                                <rect x="26" y="6" width="16" height="36" rx="2"/>
+                                <path d="M22 30h4M22 22h4M22 38h4"/>
+                            </svg>
+                        </div>
+                        <h3>Centro Paulo VI</h3>
+                        <p>Historicamente, a paróquia funciona ao lado do Centro de Pastoral Paulo VI, importante espaço de formação e treinamento.</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== LINHA DO TEMPO ===== -->
+        <section class="timeline-secao" aria-labelledby="titulo-timeline">
+            <div class="timeline-cabecalho">
+                <p class="secao-rotulo">Marcos históricos</p>
+                <h2 id="titulo-timeline">Nossa Linha do Tempo</h2>
+            </div>
+
+            <div class="timeline" id="timeline" role="list">
+                <!-- Gerada pelo historia.js -->
+            </div>
+        </section>
+
+        <!-- ===== GALERIA HISTÓRICA ===== -->
+        <section class="galeria-secao" aria-labelledby="titulo-galeria-hist">
+            <div class="secao-cabecalho">
+                <p class="secao-rotulo">Memória</p>
+                <h2 id="titulo-galeria-hist">Imagens Históricas</h2>
+                <p class="galeria-sub">Registros fotográficos que guardam a memória de nossa comunidade ao longo das décadas.</p>
+            </div>
+
+            <div class="galeria-grade" id="galeria-antiga" aria-label="Galeria de imagens históricas">
+                <!-- IMAGENS ANTIGAS — adicione ou remova .galeria-item conforme necessário -->
+
+                <figure class="galeria-item galeria-item--grande">
+                    <div class="galeria-slot" data-ano="Década de 1960">
+                        <img src="../Imagens/antigaSA.jpg" alt="Igreja Matriz na década de 1960" loading="lazy"
+                             onerror="this.parentElement.classList.add('img-erro')">
+                        <div class="img-slot-placeholder" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="8" width="40" height="32" rx="3"/><path d="M4 30l10-10 8 8 6-6 10 10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="19" r="3"/></svg>
+                            <span>Imagem histórica — Década de 1960</span>
+                        </div>
+                    </div>
+                    <figcaption><span class="fig-ano">c. 1960</span> Igreja Matriz — registro histórico</figcaption>
+                </figure>
+
+                <figure class="galeria-item">
+                    <div class="galeria-slot" data-ano="Década de 1970">
+                        <img src="../Imagens/historica_02.jpg" alt="Celebração na década de 1970" loading="lazy"
+                             onerror="this.parentElement.classList.add('img-erro')">
+                        <div class="img-slot-placeholder" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="8" width="40" height="32" rx="3"/><path d="M4 30l10-10 8 8 6-6 10 10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="19" r="3"/></svg>
+                            <span>Imagem histórica — Década de 1970</span>
+                        </div>
+                    </div>
+                    <figcaption><span class="fig-ano">c. 1970</span> Celebração comunitária</figcaption>
+                </figure>
+
+                <figure class="galeria-item">
+                    <div class="galeria-slot" data-ano="Década de 1980">
+                        <img src="../Imagens/historica_03.jpg" alt="Criação da Diocese de Guarabira — 1981" loading="lazy"
+                             onerror="this.parentElement.classList.add('img-erro')">
+                        <div class="img-slot-placeholder" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="8" width="40" height="32" rx="3"/><path d="M4 30l10-10 8 8 6-6 10 10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="19" r="3"/></svg>
+                            <span>Imagem histórica — Década de 1980</span>
+                        </div>
+                    </div>
+                    <figcaption><span class="fig-ano">1981</span> Instalação da Diocese de Guarabira</figcaption>
+                </figure>
+
+                <figure class="galeria-item">
+                    <div class="galeria-slot" data-ano="Década de 1990">
+                        <img src="../Imagens/historica_04.jpg" alt="Festa do padroeiro nos anos 1990" loading="lazy"
+                             onerror="this.parentElement.classList.add('img-erro')">
+                        <div class="img-slot-placeholder" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="8" width="40" height="32" rx="3"/><path d="M4 30l10-10 8 8 6-6 10 10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="19" r="3"/></svg>
+                            <span>Imagem histórica — Década de 1990</span>
+                        </div>
+                    </div>
+                    <figcaption><span class="fig-ano">c. 1990</span> Festa de Santo Antônio</figcaption>
+                </figure>
+
+                <figure class="galeria-item galeria-item--grande">
+                    <div class="galeria-slot" data-ano="Década de 2000">
+                        <img src="../Imagens/historica_05.jpg" alt="Paróquia nos anos 2000" loading="lazy"
+                             onerror="this.parentElement.classList.add('img-erro')">
+                        <div class="img-slot-placeholder" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="8" width="40" height="32" rx="3"/><path d="M4 30l10-10 8 8 6-6 10 10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="19" r="3"/></svg>
+                            <span>Imagem histórica — Década de 2000</span>
+                        </div>
+                    </div>
+                    <figcaption><span class="fig-ano">c. 2000</span> Comunidade em crescimento</figcaption>
+                </figure>
+
+            </div>
+        </section>
+
+        <!-- ===== GALERIA ATUAL ===== -->
+        <section class="galeria-secao galeria-secao--atual" aria-labelledby="titulo-galeria-atual">
+            <div class="secao-cabecalho">
+                <p class="secao-rotulo">Atualidade</p>
+                <h2 id="titulo-galeria-atual">A Paróquia Hoje</h2>
+                <p class="galeria-sub">Nossa comunidade viva, celebrando a fé no presente.</p>
+            </div>
+
+            <div class="galeria-grade" id="galeria-atual" aria-label="Galeria de imagens atuais">
+                <!-- IMAGENS ATUAIS — adicione ou remova .galeria-item conforme necessário -->
+
+                <figure class="galeria-item galeria-item--grande">
+                    <div class="galeria-slot">
+                        <img src="../Imagens/igreja.png" alt="Fachada atual da Igreja Matriz" loading="lazy"
+                             onerror="this.parentElement.classList.add('img-erro')">
+                        <div class="img-slot-placeholder" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="8" width="40" height="32" rx="3"/><path d="M4 30l10-10 8 8 6-6 10 10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="19" r="3"/></svg>
+                            <span>Imagem atual — Fachada da Igreja</span>
+                        </div>
+                    </div>
+                    <figcaption>Igreja Matriz de Santo Antônio — vista atual</figcaption>
+                </figure>
+
+                <figure class="galeria-item">
+                    <div class="galeria-slot">
+                        <img src="../Imagens/interiorSA.png" alt="Interior da Igreja" loading="lazy"
+                             onerror="this.parentElement.classList.add('img-erro')">
+                        <div class="img-slot-placeholder" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="8" width="40" height="32" rx="3"/><path d="M4 30l10-10 8 8 6-6 10 10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="19" r="3"/></svg>
+                            <span>Imagem atual — Interior da Igreja</span>
+                        </div>
+                    </div>
+                    <figcaption>Interior da Igreja Matriz</figcaption>
+                </figure>
+
+                <figure class="galeria-item">
+                    <div class="galeria-slot">
+                        <img src="../Imagens/paulosexto.SA.jpg" alt="Centro de Pastoral Paulo VI" loading="lazy"
+                             onerror="this.parentElement.classList.add('img-erro')">
+                        <div class="img-slot-placeholder" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="8" width="40" height="32" rx="3"/><path d="M4 30l10-10 8 8 6-6 10 10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="19" r="3"/></svg>
+                            <span>Imagem atual — Centro Paulo VI</span>
+                        </div>
+                    </div>
+                    <figcaption>Centro de Pastoral Paulo VI</figcaption>
+                </figure>
+
+                <figure class="galeria-item">
+                    <div class="galeria-slot">
+                        <img src="../Imagens/açaoSocial.png.jpeg" alt="Ação Social da Paróquia" loading="lazy"
+                             onerror="this.parentElement.classList.add('img-erro')">
+                        <div class="img-slot-placeholder" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="8" width="40" height="32" rx="3"/><path d="M4 30l10-10 8 8 6-6 10 10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="19" r="3"/></svg>
+                            <span>Imagem atual — Ação Social</span>
+                        </div>
+                    </div>
+                    <figcaption>Ações sociais da comunidade</figcaption>
+                </figure>
+
+                <figure class="galeria-item galeria-item--grande">
+                    <div class="galeria-slot">
+                        <img src="../Imagens/retiroCrisma.png.jpeg" alt="Retiro do Crisma Jovem" loading="lazy"
+                             onerror="this.parentElement.classList.add('img-erro')">
+                        <div class="img-slot-placeholder" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="8" width="40" height="32" rx="3"/><path d="M4 30l10-10 8 8 6-6 10 10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="19" r="3"/></svg>
+                            <span>Imagem atual — Crisma Jovem</span>
+                        </div>
+                    </div>
+                    <figcaption>Retiro do Crisma Jovem — comunidade em renovação</figcaption>
+                </figure>
+
+            </div>
+        </section>
+
+        <!-- ===== CITAÇÃO / FECHO ===== -->
+        <section class="hist-citacao-secao" aria-label="Citação de encerramento">
+            <div class="hist-citacao-inner">
+                <span class="citacao-aspas" aria-hidden="true">"</span>
+                <blockquote>
+                    Uma comunidade de fé, esperança e caridade, unida em torno de Santo Antônio e servindo a Deus e ao próximo — ontem, hoje e sempre.
+                </blockquote>
+                <cite>Paróquia Santo Antônio · Guarabira, PB</cite>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== LIGHTBOX ===== -->
+    <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizar imagem" hidden>
+        <button class="lightbox-fechar" id="lightbox-fechar" aria-label="Fechar imagem">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Imagem anterior">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lightbox-conteudo">
+            <img src="" alt="" id="lightbox-img">
+            <p class="lightbox-legenda" id="lightbox-legenda"></p>
+        </div>
+        <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Próxima imagem">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+    </div>
+
+    <!-- ===== RODAPÉ ===== -->
+    <footer class="rodape-container" aria-label="Rodapé da Paróquia">
+        <div class="rodape-conteudo">
+
+            <div class="rodape-coluna">
+                <h3 class="titulo-coluna">Doação</h3>
+                <p class="txt-doacao">Faça sua doação ou <strong>oferta generosa</strong></p>
+                <div class="qr-code-area">
+                    <img src="../Imagens/qr-code-paroquia.png" alt="QR Code para doação via Pix" class="qr-code-img">
+                    <p class="pix-handle">@santoantonioguarabira</p>
+                </div>
+            </div>
+
+            <div class="rodape-coluna">
+                <h3 class="titulo-coluna">Diocese de Guarabira</h3>
+                <address>
+                    <p>Paróquia Santo Antônio</p>
+                    <p>Rua José Epaminondas, Bairro Novo</p>
+                    <p>CEP: 58200-000 · Guarabira — PB</p>
+                </address>
+                <p class="contato-destaque">
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 2a1 1 0 0 0-1 1v1.5C2 10.404 6.596 15 12.5 15H14a1 1 0 0 0 1-1v-1.5a1 1 0 0 0-.684-.949l-2-.667a1 1 0 0 0-1.158.48L10.5 12a8.5 8.5 0 0 1-5-5l.636-.658a1 1 0 0 0 .48-1.158l-.667-2A1 1 0 0 0 4.5 2H3z" fill="currentColor"/></svg>
+                    (83) 3271-4828
+                </p>
+            </div>
+
+            <div class="rodape-coluna">
+                <h3 class="titulo-coluna">Fale Conosco</h3>
+                <p class="contato-destaque">
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 2a1 1 0 0 0-1 1v1.5C2 10.404 6.596 15 12.5 15H14a1 1 0 0 0 1-1v-1.5a1 1 0 0 0-.684-.949l-2-.667a1 1 0 0 0-1.158.48L10.5 12a8.5 8.5 0 0 1-5-5l.636-.658a1 1 0 0 0 .48-1.158l-.667-2A1 1 0 0 0 4.5 2H3z" fill="currentColor"/></svg>
+                    (83) 9329-9832
+                </p>
+                <div class="redes-sociais">
+                    <a href="https://www.instagram.com/santoantonioguarabira/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                        Instagram
+                    </a>
+                    <a href="https://www.facebook.com/SantoAntonioGuarabira/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        Facebook
+                    </a>
+                    <a href="https://www.youtube.com/@santoantonioguarabira" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02" fill="white"/></svg>
+                        YouTube
+                    </a>
+                </div>
+            </div>
+
+        </div>
+        <div class="rodape-final">
+            <p>&copy; 2024 Paróquia Santo Antônio de Guarabira &mdash; Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script src="../historia/historia.js"></script>
+</body>
+</html>
