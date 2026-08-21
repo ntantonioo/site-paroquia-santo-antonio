@@ -212,7 +212,15 @@
 .legenda-novidade   { background: #9a7010; }
 
 /* ===== COLUNA DIREITA — LISTA DE EVENTOS ===== */
-.cal-coluna-direita { min-width: 0; }
+.cal-coluna-direita {
+    min-width: 0;
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    max-height: calc(100vh - 48px);
+    display: flex;
+    flex-direction: column;
+}
 
 .cal-lista-titulo {
     font-family: 'Cinzel', serif;
@@ -222,6 +230,7 @@
     border-left: 5px solid var(--marrom);
     padding-left: 12px;
     margin-bottom: 18px;
+    flex-shrink: 0;
 }
 
 /* Filtros */
@@ -230,6 +239,7 @@
     flex-wrap: wrap;
     gap: 6px;
     margin-bottom: 20px;
+    flex-shrink: 0;
 }
 .cal-filtro-btn {
     padding: 5px 14px;
@@ -247,8 +257,26 @@
 .cal-filtro-btn:hover { background: rgba(0,26,77,.07); border-color: var(--azul-marinho); }
 .cal-filtro-btn.ativo { background: var(--azul-marinho); color: var(--branco); border-color: var(--azul-marinho); }
 
-/* Lista de eventos */
-.cal-lista { display: flex; flex-direction: column; gap: 10px; }
+/* Lista de eventos — painel com rolagem própria (evita rolar a página toda) */
+.cal-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1 1 auto;
+    min-height: 120px;
+    overflow-y: auto;
+    padding-right: 6px;
+    margin-right: -6px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0,26,77,.25) transparent;
+}
+.cal-lista::-webkit-scrollbar { width: 6px; }
+.cal-lista::-webkit-scrollbar-track { background: transparent; }
+.cal-lista::-webkit-scrollbar-thumb {
+    background: rgba(0,26,77,.22);
+    border-radius: 10px;
+}
+.cal-lista::-webkit-scrollbar-thumb:hover { background: rgba(0,26,77,.4); }
 
 .cal-evento-card {
     background: var(--branco);
@@ -256,6 +284,9 @@
     border: 1px solid rgba(0,0,0,.07);
     box-shadow: var(--sombra-card);
     display: flex;
+    align-items: stretch;
+    min-height: 64px;
+    flex-shrink: 0;
     overflow: hidden;
     transition: transform var(--transicao), box-shadow var(--transicao);
     animation: entrarEvento .3s ease both;
@@ -272,8 +303,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 14px;         
-    min-width: 64px;
+    padding: 10px;         
+    min-width: 58px;
+    align-self: stretch;
     background: var(--azul-marinho);
     color: var(--branco);
     flex-shrink: 0;
@@ -294,9 +326,12 @@
 }
 
 .cal-evento-info {
-    padding: 12px 14px;
+    padding: 10px 14px;
     flex: 1;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 .cal-evento-topo {
     display: flex;
@@ -348,7 +383,41 @@
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    transition: -webkit-line-clamp var(--transicao);
 }
+.cal-evento-card.expandido .cal-evento-resumo {
+    -webkit-line-clamp: unset;
+    display: block;
+    overflow: visible;
+}
+
+/* Rodapé do card: botão "Ler mais" + link externo "Ver mais" */
+.cal-evento-rodape {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 6px;
+    min-height: 1px; /* evita colapso quando ambos os itens estão ausentes */
+}
+
+.cal-evento-leiamais {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Lato', sans-serif;
+    font-size: .75rem;
+    font-weight: 700;
+    color: var(--azul-marinho);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: gap var(--transicao), color var(--transicao);
+}
+.cal-evento-leiamais:hover { color: var(--marrom); gap: 7px; }
+.cal-evento-leiamais svg { transition: transform var(--transicao); }
+.cal-evento-card.expandido .cal-evento-leiamais svg { transform: rotate(180deg); }
+
 .cal-evento-link {
     display: inline-flex;
     align-items: center;
@@ -356,7 +425,6 @@
     font-size: .75rem;
     font-weight: 700;
     color: var(--marrom);
-    margin-top: 5px;
     transition: gap var(--transicao), color var(--transicao);
 }
 .cal-evento-link:hover { color: var(--azul-marinho); gap: 7px; }
@@ -380,6 +448,7 @@
     display: flex;
     align-items: center;
     gap: 14px;
+    flex-shrink: 0;
 }
 .cal-adicionar-banner svg { flex-shrink: 0; opacity: .8; }
 .cal-adicionar-banner p {
@@ -401,6 +470,17 @@
         grid-template-columns: 1fr;
         padding: 32px 4% 52px;
     }
+
+    /* Em coluna única, a lista não fica grudada na tela — em vez disso
+       vira um painel com altura fixa e rolagem própria, mais curto */
+    .cal-coluna-direita {
+        position: static;
+        max-height: none;
+    }
+    .cal-lista {
+        flex: none;
+        max-height: 420px;
+    }
 }
 
 @media (max-width: 600px) {
@@ -420,4 +500,3 @@
 
     .hero-cal { padding: 36px 5% 32px; }
 }
-

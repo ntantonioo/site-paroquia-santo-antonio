@@ -238,6 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderizarLista() {
         const lista  = document.getElementById('cal-lista');
         const titulo = document.getElementById('cal-lista-titulo');
+        lista.scrollTop = 0;
 
         let eventos;
 
@@ -268,6 +269,9 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        // Limite de caracteres a partir do qual o resumo é truncado e ganha o botão "Ler mais"
+        const LIMITE_RESUMO = 110;
+
         lista.innerHTML = eventos.map((n, i) => {
             const d      = n._date;
             const cat    = n.categoria || 'geral';
@@ -275,14 +279,20 @@ document.addEventListener('DOMContentLoaded', () => {
             const delay  = i * 50;
             const corBox = CORES_CAT[cat] ? `style="background:${CORES_CAT[cat]}"` : '';
 
+            // Fallbacks seguros — evita cards "vazios"/quebrados quando algum
+            // campo não existe (ex.: eventos vindos de NOTICIAS com outro formato)
+            const titulo = (n.titulo && n.titulo.trim()) ? n.titulo : 'Evento sem título';
+            const resumo = (n.resumo && n.resumo.trim()) ? n.resumo : '';
+            const precisaExpandir = resumo.length > LIMITE_RESUMO;
+
             const recorrenciaTag = n.recorrencia
                 ? `<span class="cal-badge" style="background:#f0f0f0;color:#555;font-size:.6rem">
                        ↻ ${n.recorrencia}
                    </span>`
                 : '';
 
-            const linkHTML = n.link
-                ? `<a href="${n.link}" class="cal-evento-link" aria-label="Ver mais sobre ${n.titulo}">
+            const linkHTML = n.link && n.link !== '#'
+                ? `<a href="${n.link}" class="cal-evento-link" aria-label="Ver mais sobre ${titulo}">
                        Ver mais
                        <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true">
                            <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -290,8 +300,21 @@ document.addEventListener('DOMContentLoaded', () => {
                    </a>`
                 : '';
 
+            const resumoHTML = resumo
+                ? `<p class="cal-evento-resumo">${resumo}</p>`
+                : '';
+
+            const leiaMaisHTML = precisaExpandir
+                ? `<button type="button" class="cal-evento-leiamais" aria-expanded="false">
+                       Ler mais
+                       <svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true">
+                           <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                       </svg>
+                   </button>`
+                : '';
+
             return `
-            <article class="cal-evento-card" style="animation-delay:${delay}ms">
+            <article class="cal-evento-card${precisaExpandir ? ' expansivel' : ''}" style="animation-delay:${delay}ms">
                 <div class="cal-evento-data-box" ${corBox}>
                     <span class="cal-evento-dia-num">${String(d.getDate()).padStart(2, '0')}</span>
                     <span class="cal-evento-mes-abrev">${MESES_ABREV[d.getMonth()]} ${d.getFullYear()}</span>
@@ -301,12 +324,33 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="cal-badge cat-${cat}">${lab}</span>
                         ${recorrenciaTag}
                     </div>
-                    <div class="cal-evento-nome" title="${n.titulo}">${n.titulo}</div>
-                    <p class="cal-evento-resumo">${n.resumo}</p>
-                    ${linkHTML}
+                    <div class="cal-evento-nome" title="${titulo}">${titulo}</div>
+                    ${resumoHTML}
+                    <div class="cal-evento-rodape">
+                        ${leiaMaisHTML}
+                        ${linkHTML}
+                    </div>
                 </div>
             </article>`;
         }).join('');
+
+        // Alterna expandir/recolher o resumo de cada card
+        lista.querySelectorAll('.cal-evento-leiamais').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const card = btn.closest('.cal-evento-card');
+                const expandido = card.classList.toggle('expandido');
+                btn.setAttribute('aria-expanded', expandido ? 'true' : 'false');
+                btn.innerHTML = expandido
+                    ? `Ler menos
+                       <svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true">
+                           <path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                       </svg>`
+                    : `Ler mais
+                       <svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true">
+                           <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                       </svg>`;
+            });
+        });
     }
 
     /* ===== NAVEGAÇÃO DE MÊS ===== */

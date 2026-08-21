@@ -94,6 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let categoriaAtiva = 'todos';
     let visiveis       = POR_PAGINA;
+    let cardsAtuais     = [];   // notícias correspondentes aos cards renderizados agora
 
     /* Formata a data*/
     function formatarData(str) {
@@ -116,17 +117,16 @@ document.addEventListener('DOMContentLoaded', () => {
                </div>`
             : `<div class="noticia-sem-img"></div>`;
 
-        const linkHTML = n.link
-            ? `<a href="${n.link}" class="noticia-link" aria-label="Ler mais sobre ${n.titulo}">
+        const linkHTML = `
+               <button type="button" class="noticia-link" data-card-idx="${idx}" aria-label="Ler mais sobre ${n.titulo}">
                    Ler mais
                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
                        <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                    </svg>
-               </a>`
-            : '';
+               </button>`;
 
         return `
-        <article class="noticia-card" style="animation-delay:${delay}ms" data-categoria="${cat}">
+        <article class="noticia-card" style="animation-delay:${delay}ms" data-categoria="${cat}" data-card-idx="${idx}">
             ${imagemHTML}
             <div class="noticia-corpo">
                 <div class="noticia-topo">
@@ -138,6 +138,30 @@ document.addEventListener('DOMContentLoaded', () => {
                 ${linkHTML}
             </div>
         </article>`;
+    }
+
+    /* Constrói o HTML do conteúdo expandido (dentro do card "voador") */
+    function criarConteudoExpandidoHTML(n) {
+        const cat   = n.categoria || 'geral';
+        const label = LABELS_CAT[cat] || cat;
+
+        const imagemHTML = n.imagem
+            ? `<div class="noticia-expandida-img-wrap">
+                   <img src="${n.imagem}" alt="${n.titulo}">
+               </div>`
+            : `<div class="noticia-sem-img"></div>`;
+
+        return `
+            ${imagemHTML}
+            <button type="button" class="noticia-fechar" aria-label="Fechar notícia">&times;</button>
+            <div class="noticia-expandida-corpo">
+                <div class="noticia-topo">
+                    <span class="noticia-categoria cat-${cat}">${label}</span>
+                    <span class="noticia-data">${formatarData(n.data)}</span>
+                </div>
+                <h3 class="noticia-titulo">${n.titulo}</h3>
+                <p class="noticia-resumo">${n.resumo}</p>
+            </div>`;
     }
 
     /* Renderiza a grade com filtro e paginação */
@@ -161,6 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        cardsAtuais = pagina;
         grade.innerHTML = pagina.map((n, i) => criarCardHTML(n, i)).join('');
 
         if (btnVerMais) {
@@ -185,6 +210,99 @@ document.addEventListener('DOMContentLoaded', () => {
             visiveis = POR_PAGINA;
             renderizar();
         });
+    });
+
+    /* ---------- Expansão do card "Ler mais" ---------- */
+    let cardAberto = null; // evita cliques duplicados enquanto anima
+
+    function abrirExpandido(cardEl, noticia) {
+        if (cardAberto) return;
+        cardAberto = cardEl;
+
+        const rect = cardEl.getBoundingClientRect();
+
+        // Torna o card original invisível (ele "virou" o elemento voador)
+        cardEl.classList.add('noticia-origem-oculta');
+
+        const backdrop = document.createElement('div');
+        backdrop.className = 'noticia-backdrop';
+
+        const clone = document.createElement('div');
+        clone.className = 'noticia-card noticia-voando';
+        clone.style.top    = rect.top    + 'px';
+        clone.style.left   = rect.left   + 'px';
+        clone.style.width  = rect.width  + 'px';
+        clone.style.height = rect.height + 'px';
+        clone.innerHTML = criarConteudoExpandidoHTML(noticia);
+
+        document.body.appendChild(backdrop);
+        document.body.appendChild(clone);
+        document.body.style.overflow = 'hidden';
+
+        const ehMobile = window.innerWidth <= 640;
+        const alvo = ehMobile
+            ? { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight, raio: 0 }
+            : (() => {
+                const w = Math.min(620, window.innerWidth - 48);
+                const h = Math.min(560, window.innerHeight - 64);
+                return {
+                    top:  (window.innerHeight - h) / 2,
+                    left: (window.innerWidth  - w) / 2,
+                    width: w, height: h, raio: 20
+                };
+            })();
+
+        // Força o navegador a registrar o estado inicial antes de animar
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                backdrop.classList.add('ativo');
+                clone.classList.add('expandido');
+                clone.style.top    = alvo.top    + 'px';
+                clone.style.left   = alvo.left   + 'px';
+                clone.style.width  = alvo.width  + 'px';
+                clone.style.height = alvo.height + 'px';
+                clone.style.borderRadius = alvo.raio + 'px';
+            });
+        });
+
+        function fechar() {
+            const rectAtual = cardEl.getBoundingClientRect();
+            clone.classList.remove('expandido');
+            backdrop.classList.remove('ativo');
+            clone.style.top    = rectAtual.top    + 'px';
+            clone.style.left   = rectAtual.left   + 'px';
+            clone.style.width  = rectAtual.width  + 'px';
+            clone.style.height = rectAtual.height + 'px';
+            clone.style.borderRadius = '';
+
+            clone.addEventListener('transitionend', () => {
+                clone.remove();
+                backdrop.remove();
+                cardEl.classList.remove('noticia-origem-oculta');
+                document.body.style.overflow = '';
+                cardAberto = null;
+            }, { once: true });
+
+            document.removeEventListener('keydown', aoTeclar);
+        }
+
+        function aoTeclar(e) {
+            if (e.key === 'Escape') fechar();
+        }
+
+        clone.querySelector('.noticia-fechar').addEventListener('click', fechar);
+        backdrop.addEventListener('click', fechar);
+        document.addEventListener('keydown', aoTeclar);
+    }
+
+    /* Delegação de clique nos botões "Ler mais" */
+    grade.addEventListener('click', (e) => {
+        const btn = e.target.closest('.noticia-link');
+        if (!btn) return;
+        const cardEl = btn.closest('.noticia-card');
+        const idx = parseInt(cardEl.dataset.cardIdx, 10);
+        const noticia = cardsAtuais[idx];
+        if (noticia) abrirExpandido(cardEl, noticia);
     });
 
     /* Ver mais */

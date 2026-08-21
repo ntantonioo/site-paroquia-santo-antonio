@@ -1087,9 +1087,14 @@ h1, h2, h3 {
     gap: 5px;
     font-size: 0.8rem;
     font-weight: 700;
+    font-family: inherit;
     color: var(--marrom);
     text-decoration: none;
+    background: none;
+    border: none;
+    padding: 0;
     margin-top: 4px;
+    cursor: pointer;
     transition: gap var(--transicao), color var(--transicao);
 }
 
@@ -1148,6 +1153,119 @@ h1, h2, h3 {
 
 .btn-ver-mais.oculto {
     display: none;
+}
+
+/* --- Expansão animada do card "Ler mais" --- */
+.noticia-origem-oculta {
+    visibility: hidden;
+}
+
+.noticia-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 15, 43, 0.55);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    z-index: 999;
+    transition: opacity 0.4s ease;
+}
+
+.noticia-backdrop.ativo {
+    opacity: 1;
+}
+
+.noticia-voando {
+    position: fixed;
+    z-index: 1000;
+    margin: 0;
+    cursor: default;
+    box-shadow: var(--sombra-hover);
+    transition: top 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                left 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                width 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                height 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                border-radius 0.45s ease;
+    animation: none; /* não repete a animação de entrada da grade */
+}
+
+.noticia-voando .noticia-img-wrap,
+.noticia-voando .noticia-corpo {
+    display: none; /* usamos o conteúdo expandido próprio, não o do card original */
+}
+
+.noticia-expandida-img-wrap {
+    position: relative;
+    height: 42%;
+    overflow: hidden;
+    background: var(--bege-escuro);
+    flex-shrink: 0;
+}
+
+.noticia-expandida-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.35s ease 0.15s;
+}
+
+.noticia-voando.expandido .noticia-expandida-img-wrap img {
+    opacity: 1;
+}
+
+.noticia-fechar {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.35);
+    color: var(--branco);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.25s ease 0.15s, transform 0.25s ease 0.15s, background var(--transicao);
+}
+
+.noticia-voando.expandido .noticia-fechar {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.noticia-fechar:hover {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.noticia-expandida-corpo {
+    padding: 22px 26px 26px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.35s ease 0.15s, transform 0.35s ease 0.15s;
+}
+
+.noticia-voando.expandido .noticia-expandida-corpo {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.noticia-voando .noticia-expandida-corpo .noticia-titulo {
+    font-size: 1.3rem;
+}
+
+.noticia-voando .noticia-expandida-corpo .noticia-resumo {
+    font-size: 0.95rem;
 }
 
 /* --- Responsividade --- */
