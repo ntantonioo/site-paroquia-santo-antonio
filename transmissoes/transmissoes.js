@@ -1,7 +1,7 @@
 const AO_VIVO = {
     aoVivo:    true,
     titulo:    "Santa Missa — Domingo — 19:00h",
-    youtubeId: "E-7w5MYqJsI"   /* Substitua pelo ID real do YouTube */
+    youtubeId: "DXllwiIyA20"   /* Substitua pelo ID real do YouTube */
 };
 
 /* ---------- BASE DE TRANSMISSÕES ---------- */
@@ -19,7 +19,7 @@ const TRANSMISSOES = [
         descriacao: "Celebração Solene da Divina Misericórdia",
         data:       "12/04/2026",
         tipo:       "missa",
-        youtubeId:  "iKpp-da_hH4"
+        youtubeId:  "a2IDtS--g70"
 
     },
     {
@@ -34,7 +34,7 @@ const TRANSMISSOES = [
         descricao: "Missa de Cinzas.",
         data:      "18/02/2026",
         tipo:      "missa",
-        youtubeId: "FTo2V8pLYJE"
+        youtubeId: "N50wE79K4FY"
     },
     {
         titulo:    "Missa Solene — Santa Maria Mãe de Deus",
